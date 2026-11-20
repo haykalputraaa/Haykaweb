@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untukmu...</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none; /* Mencegah teks diblok/copy */
+        }
+
+        body {
+            background: radial-gradient(circle at center, #1a1c29 0%, #090a0f 100%);
+            color: #e2e8f0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+        }
+
+        /* Layar Awal (Untuk memancing klik agar audio bisa autoplay) */
+        #overlay {
+            position: fixed;
+            inset: 0;
+            background: #090a0f;
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            transition: opacity 1s ease;
+        }
+
+        #overlay p {
+            color: #94a3b8;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+
+        #start-btn {
+            padding: 14px 32px;
+            font-size: 1rem;
+            background: transparent;
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            letter-spacing: 1px;
+        }
+
+        #start-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: #fff;
+            transform: scale(1.05);
+        }
+
+        /* Kontainer Kata-kata Sedih */
+        .container {
+            z-index: 10;
+            max-width: 650px;
+            padding: 30px;
+        }
+
+        .quote-box {
+            min-height: 150px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #quote-text {
+            font-size: 1.5rem;
+            line-height: 1.7;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+            opacity: 0;
+            transform: translateY(15px);
+            transition: opacity 1.2s ease, transform 1.2s ease;
+            text-shadow: 0 4px 15px rgba(0, 0, 0, 0.8);
+        }
+
+        #quote-text.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Efek Hujan */
+        .rain {
+            position: absolute;
+            top: -50px;
+            width: 1.5px;
+            background: linear-gradient(transparent, rgba(255, 255, 255, 0.25));
+            animation: fall linear infinite;
+            z-index: 1;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh);
+            }
+        }
+    </style>
+</head>
+<body oncontextmenu="return false;"> <!-- Blokir klik kanan -->
+
+    <!-- Layar Awal -->
+    <div id="overlay">
+        <p>Ada pesan singkat yang perlu kamu baca...</p>
+        <button id="start-btn">Buka Pesan</button>
+    </div>
+
+    <!-- Audio (Disembunyikan & Loop) -->
+    <audio id="bg-music" loop preload="auto">
+        <source src="lagu.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Konten Utama -->
+    <div class="container">
+        <div class="quote-box">
+            <p id="quote-text"></p>
+        </div>
+    </div>
+
+    <script>
+        const overlay = document.getElementById('overlay');
+        const startBtn = document.getElementById('start-btn');
+        const audio = document.getElementById('bg-music');
+        const quoteText = document.getElementById('quote-text');
+
+        // Daftar kata-kata sedih (bisa kamu edit/tambah sendiri)
+        const quotes = [
+            "Terkadang, orang yang paling sering membuat orang lain tertawa adalah orang yang paling pandai menyembunyikan lukanya.",
+            "Bukan tentang siapa yang datang lebih dulu, tapi siapa yang tetap tinggal saat keadaan tidak lagi baik-baik saja.",
+            "Aku tidak marah, hanya saja aku mulai lelah berharap pada sesuatu yang tidak pernah pasti.",
+            "Ada titik di mana kita hanya bisa diam, tersenyum, dan berpura-pura semuanya baik-baik saja.",
+            "Kehilangan tidak selalu tentang kematian, terkadang tentang seseorang yang berubah menjadi asing padahal pernah sedekat nadi.",
+            "Terima kasih sudah pernah menjadi alasan bahagiaku, meski akhirnya kamu juga yang menjadi alasan terbesarku untuk kecewa."
+        ];
+
+        let currentIndex = 0;
+
+        // Fungsi memutar lagu & memulai animasi teks
+        startBtn.addEventListener('click', () => {
+            audio.volume = 1.0;
+            audio.play().catch(err => console.log("Gagal memutar audio:", err));
+
+            // Hilangkan layar pembuka
+            overlay.style.opacity = '0';
+            setTimeout(() => {
+                overlay.style.display = 'none';
+                showNextQuote();
+                setInterval(showNextQuote, 6500); // Ganti kalimat setiap 6,5 detik
+            }, 1000);
+        });
+
+        // Paksa lagu tetap berputar jika ada yang mencoba mem-pause lewat console/media key
+        audio.addEventListener('pause', () => {
+            audio.play();
+        });
+
+        // Blokir tombol spasi / media pause keyboard
+        document.addEventListener('keydown', (e) => {
+            if (e.code === 'Space' || e.key === 'MediaPlayPause' || e.key === 'F12') {
+                e.preventDefault();
+            }
+        });
+
+        // Fungsi menampilkan kata-kata bergantian
+        function showNextQuote() {
+            quoteText.classList.remove('show');
+            setTimeout(() => {
+                quoteText.textContent = `"${quotes[currentIndex]}"`;
+                quoteText.classList.add('show');
+                currentIndex = (currentIndex + 1) % quotes.length;
+            }, 1200);
+        }
+
+        // Membuat efek hujan rintik-rintik
+        function createRain() {
+            const rainCount = 70;
+            for (let i = 0; i < rainCount; i++) {
+                const drop = document.createElement('div');
+                drop.classList.add('rain');
+                drop.style.left = Math.random() * 100 + 'vw';
+                drop.style.height = (Math.random() * 40 + 30) + 'px';
+                drop.style.animationDuration = (Math.random() * 1 + 0.7) + 's';
+                drop.style.animationDelay = Math.random() * 2 + 's';
+                document.body.appendChild(drop);
+            }
+        }
+
+        createRain();
+    </script>
+</body>
+</html>
