@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Portal Eksklusif PAI - Haykal Putra Ramadhan & Tim</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+    <!-- Tone.js untuk fallback synth melodi ambient jika lagu2-10 belum ditaruh di folder -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+    <style>
+        :root {
+            --glass-bg: rgba(255, 255, 255, 0.14);
+            --glass-bg-strong: rgba(255, 255, 255, 0.22);
+            --glass-border: rgba(255, 255, 255, 0.35);
+            --glass-highlight: rgba(255, 255, 255, 0.55);
+            --glass-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.45);
+            --text-primary: #ffffff;
+            --text-secondary: rgba(255, 255, 255, 0.85);
+            --overlay-tint: rgba(15, 23, 42, 0.35);
+        }
+
+        html.dark {
+            --glass-bg: rgba(15, 23, 42, 0.42);
+            --glass-bg-strong: rgba(15, 23, 42, 0.62);
+            --glass-border: rgba(255, 255, 255, 0.18);
+            --glass-highlight: rgba(255, 255, 255, 0.28);
+            --glass-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.75);
+            --text-primary: #f8fafc;
+            --text-secondary: rgba(226, 232, 240, 0.85);
+            --overlay-tint: rgba(2, 6, 23, 0.72);
+        }
+
+        html.light {
+            --glass-bg: rgba(255, 255, 255, 0.45);
+            --glass-bg-strong: rgba(255, 255, 255, 0.68);
+            --glass-border: rgba(255, 255, 255, 0.75);
+            --glass-highlight: rgba(255, 255, 255, 0.95);
+            --glass-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.25);
+            --text-primary: #0f172a;
+            --text-secondary: #1e293b;
+            --overlay-tint: rgba(255, 255, 255, 0.18);
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: var(--text-primary);
+            background-color: #090d16;
+            transition: color 0.5s ease;
+        }
+
+        /* Background Layer dengan pp.jpg + Fallback Elegan */
+        #bg-wallpaper {
+            position: fixed;
+            inset: 0;
+            z-index: -5;
+            background-image: 
+                url('pp.jpg'),
+                radial-gradient(circle at 20% 20%, #1e3a8a 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, #4c1d95 0%, transparent 50%),
+                linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #090d16 100%);
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            transition: transform 1.5s cubic-bezier(0.22, 1, 0.36, 1), filter 0.8s ease;
+        }
+
+        html.dark #bg-wallpaper {
+            filter: brightness(0.65) contrast(1.08) saturate(1.1);
+        }
+
+        html.light #bg-wallpaper {
+            filter: brightness(1.05) contrast(1.02) saturate(1.15);
+        }
+
+        /* Overlay Dinamis untuk Mode Malam / Terang */
+        #theme-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: -4;
+            background: var(--overlay-tint);
+            transition: background 0.7s ease;
+            pointer-events: none;
+        }
+
+        /* Efek Bintang saat Mode Gelap / Malam */
+        #night-stars {
+            position: fixed;
+            inset: 0;
+            z-index: -3;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.8s ease;
+            background-image: 
+                radial-gradient(1.5px 1.5px at 15% 25%, rgba(255,255,255,0.9), transparent),
+                radial-gradient(1px 1px at 35% 15%, rgba(255,255,255,0.7), transparent),
+                radial-gradient(2px 2px at 65% 20%, rgba(255,255,255,0.85), transparent),
+                radial-gradient(1.5px 1.5px at 85% 35%, rgba(255,255,255,0.75), transparent),
+                radial-gradient(1px 1px at 25% 65%, rgba(255,255,255,0.6), transparent),
+                radial-gradient(2px 2px at 75% 70%, rgba(255,255,255,0.8), transparent),
+                radial-gradient(1.5px 1.5px at 50% 45%, rgba(255,255,255,0.65), transparent);
+            background-size: 350px 350px;
+            animation: twinkle 6s infinite alternate;
+        }
+
+        html.dark #night-stars {
+            opacity: 0.85;
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0.4; }
+            100% { opacity: 0.95; }
+        }
+
+        /* Efek Cahaya Matahari saat Cuaca Cerah */
+        #sunny-glow {
+            position: fixed;
+            top: -15%;
+            right: -10%;
+            width: 65vw;
+            height: 65vw;
+            max-width: 700px;
+            max-height: 700px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(253, 224, 71, 0.28) 0%, rgba(251, 146, 60, 0.08) 45%, transparent 70%);
+            z-index: -3;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.8s ease;
+            filter: blur(20px);
+        }
+
+        body.weather-sunny #sunny-glow {
+            opacity: 1;
+        }
+
+        /* Canvas Hujan & Kilatan Petir */
+        #rain-canvas {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.6s ease;
+        }
+
+        body.weather-rain #rain-canvas {
+            opacity: 1;
+        }
+
+        #lightning-flash {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background: rgba(224, 242, 254, 0.85);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* iOS Liquid Glass Core Styling */
+        .liquid-glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(26px) saturate(190%);
+            -webkit-backdrop-filter: blur(26px) saturate(190%);
+            border: 1px solid var(--glass-border);
+            box-shadow: 
+                var(--glass-shadow),
+                inset 0 1px 1px 0 var(--glass-highlight),
+                inset 0 -1px 2px 0 rgba(0, 0, 0, 0.15);
+            position: relative;
+            overflow: hidden;
+            transition: background 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .liquid-glass::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -50%;
+            width: 200%;
+            height: 100%;
+            background: linear-gradient(
+                115deg,
+                transparent 20%,
+                rgba(255, 255, 255, 0.08) 45%,
+                rgba(255, 255, 255, 0.22) 50%,
+                rgba(255, 255, 255, 0.05) 55%,
+                transparent 80%
+            );
+            pointer-events: none;
+            transform: translateX(-15%);
+        }
+
+        .liquid-glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(22px) saturate(180%);
+            -webkit-backdrop-filter: blur(22px) saturate(180%);
+            border: 1px solid var(--glass-border);
+            box-shadow: 
+                0 12px 32px -8px rgba(0, 0, 0, 0.3),
+                inset 0 1px 0 0 var(--glass-highlight);
+            transition: transform 0.3s ease, background 0.4s ease, border-color 0.4s ease;
+        }
+
+        .liquid-glass-card:hover {
+            transform: translateY(-2px);
+            background: var(--glass-bg-strong);
+        }
+
+        /* Liquid Button */
+        .liquid-btn {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.08));
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            box-shadow: 
+                0 10px 25px -5px rgba(0, 0, 0, 0.3),
+                inset 0 1px 1px rgba(255, 255, 255, 0.7);
+            transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        html.light .liquid-btn {
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.85), rgba(30, 41, 59, 0.92));
+            color: #ffffff;
+            border-color: rgba(255, 255, 255, 0.4);
+        }
+
+        .liquid-btn:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 
+                0 16px 32px -6px rgba(59, 130, 246, 0.4),
+                inset 0 1px 2px rgba(255, 255, 255, 0.9);
+        }
+
+        .liquid-btn:active {
+            transform: scale(0.97);
+        }
+
+        /* Animasi Shake saat Password Salah */
+        @keyframes shakeError {
+            0%, 100% { transform: translateX(0); }
+            15%, 55% { transform: translateX(-10px); }
+            35%, 75% { transform: translateX(10px); }
+            85% { transform: translateX(-5px); }
+            95% { transform: translateX(5px); }
+        }
+
+        .animate-shake {
+            animation: shakeError 0.55s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+        }
+
+        /* Transisi Cinematic Masuk ke Jawaban */
+        @keyframes cinematicReveal {
+            0% {
+                opacity: 0;
+                transform: scale(0.94) translateY(35px);
+                filter: blur(16px);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+                filter: blur(0);
+            }
+        }
+
+        .cinematic-enter {
+            animation: cinematicReveal 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Transisi Kata-Kata Sad Lambat & Sinematik */
+        .sad-quote-text {
+            transition: opacity 1.8s ease-in-out, transform 2.2s cubic-bezier(0.22, 1, 0.36, 1), filter 1.8s ease;
+        }
+
+        .sad-hidden {
+            opacity: 0;
+            transform: translateY(18px) scale(0.97);
+            filter: blur(8px);
+        }
+
+        .sad-visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            filter: blur(0);
+        }
+
+        /* Custom Scrollbar Halus */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.25);
+            border-radius: 9999px;
+        }
+
+        /* Equalizer Bar Animasi */
+        @keyframes eqPulse {
+            0%, 100% { height: 4px; }
+            50% { height: 14px; }
+        }
+        .eq-bar {
+            width: 3px;
+            border-radius: 99px;
+            background: currentColor;
+            animation: eqPulse 0.8s infinite ease-in-out;
+        }
+        .eq-bar:nth-child(2) { animation-delay: 0.2s; }
+        .eq-bar:nth-child(3) { animation-delay: 0.4s; }
+    </style>
+</head>
+<body class="weather-sunny antialiased selection:bg-sky-400/30">
+
+    <!-- Background Utama (pp.jpg) & Lapisan Atmosfer -->
+    <div id="bg-wallpaper"></div>
+    <div id="theme-overlay"></div>
+    <div id="night-stars"></div>
+    <div id="sunny-glow"></div>
+    <canvas id="rain-canvas"></canvas>
+    <div id="lightning-flash"></div>
+
+    <!-- Audio Player Utama (Non-stop Loop, tanpa kontrol pause) -->
+    <audio id="bg-audio" preload="auto" loop playsinline>
+        <source src="lagu.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- =====================================================================
+         TOP FLOATING PILL BAR (KONTROL MUSIK 10 LAGU + TEMA & CUACA)
+         Bisa dibuka dan ditutup agar tidak menghalangi penglihatan
+    ====================================================================== -->
+    <header class="fixed top-3 left-1/2 -translate-x-1/2 z-50 w-[94%] max-w-2xl">
+        <div class="liquid-glass rounded-3xl px-4 py-2.5 shadow-2xl">
+            <!-- Baris Header Kapsul (Selalu Terlihat Ringkas) -->
+            <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <!-- Indikator Musik Non-stop -->
+                    <div class="w-8 h-8 rounded-full bg-white/15 border border-white/30 flex items-center justify-center shrink-0">
+                        <div class="flex items-end gap-[2px] h-3.5 text-sky-400">
+                            <span class="eq-bar"></span>
+                            <span class="eq-bar"></span>
+                            <span class="eq-bar"></span>
+                        </div>
+                    </div>
+                    <div class="truncate">
+                        <p id="current-song-label" class="text-xs sm:text-sm font-bold truncate">Lagu 1 • lagu.mp3 (Non-Stop)</p>
+                        <p id="current-env-label" class="text-[10px] sm:text-xs opacity-75 truncate">Mode Malam • Cuaca Cerah</p>
+                    </div>
+                </div>
+
+                <!-- Tombol Buka/Tutup Panel Kontrol -->
+                <button id="toggle-control-panel" type="button" 
+                    class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/15 hover:bg-white/25 border border-white/30 flex items-center gap-1.5 shrink-0 transition cursor-pointer">
+                    <span id="toggle-panel-text">Buka Kontrol</span>
+                    <svg id="toggle-panel-icon" class="w-3.5 h-3.5 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Isi Panel yang Dapat Dibuka & Ditutup -->
+            <div id="control-panel-body" class="hidden pt-3 mt-3 border-t border-white/20 space-y-3.5">
+                
+                <!-- Bagian Kontrol Tema & Cuaca -->
+                <div>
+                    <p class="text-[11px] font-bold uppercase tracking-wider opacity-75 mb-2">Suasana & Cuaca</p>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                        <button type="button" onclick="setThemeMode('dark')" id="btn-mode-dark"
+                            class="px-3 py-2 rounded-2xl text-xs font-semibold border border-white/30 bg-slate-900/60 text-white flex items-center justify-center gap-1.5 hover:bg-slate-900/80 transition cursor-pointer">
+                            <span>🌙</span> Mode Gelap
+                        </button>
+                        <button type="button" onclick="setThemeMode('light')" id="btn-mode-light"
+                            class="px-3 py-2 rounded-2xl text-xs font-semibold border border-white/30 bg-white/20 flex items-center justify-center gap-1.5 hover:bg-white/35 transition cursor-pointer">
+                            <span>☀️</span> Mode Terang
+                        </button>
+                        <button type="button" onclick="setWeatherMode('rain')" id="btn-weather-rain"
+                            class="px-3 py-2 rounded-2xl text-xs font-semibold border border-white/30 bg-white/15 flex items-center justify-center gap-1.5 hover:bg-white/30 transition cursor-pointer">
+                            <span>⛈️</span> Cuaca Hujan
+                        </button>
+                        <button type="button" onclick="setWeatherMode('sunny')" id="btn-weather-sunny"
+                            class="px-3 py-2 rounded-2xl text-xs font-semibold border border-sky-400/60 bg-sky-500/25 flex items-center justify-center gap-1.5 hover:bg-sky-500/35 transition cursor-pointer">
+                            <span>🌤️</span> Cuaca Cerah
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Bagian Pemilih 10 Lagu (Tidak Bisa Dihentikan) -->
+                <div>
+                    <div class="flex items-center justify-between mb-2">
+                        <p class="text-[11px] font-bold uppercase tracking-wider opacity-75">Pilih Lagu (10 Track • Terus Berputar)</p>
+                        <span class="text-[10px] px-2 py-0.5 rounded-full bg-rose-500/25 border border-rose-400/40 font-semibold">Auto-Loop</span>
+                    </div>
+                    <div id="song-grid" class="grid grid-cols-2 sm:grid-cols-5 gap-1.5">
+                        <!-- Diisi otomatis via JS untuk Lagu 1 - Lagu 10 -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         SECTION 1: MENU UTAMA (TAMPILAN AWAL)
+    ====================================================================== -->
+    <main id="screen-home" class="min-h-screen flex items-center justify-center px-4 pt-20 pb-10">
+        <div class="liquid-glass rounded-[2.25rem] w-full max-w-xl p-6 sm:p-10 text-center shadow-2xl">
+            <!-- Badge Atas ala iOS Dynamic Pill -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 border border-white/30 text-xs font-semibold mb-6 shadow-sm">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                <span>Sistem Terproteksi • iOS Liquid Glass</span>
+            </div>
+
+            <!-- Judul Utama Sesuai Permintaan -->
+            <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-snug mb-3 drop-shadow-sm">
+                di buat oleh haykal putra ramadhan dan timnya
+            </h1>
+            <p class="text-xs sm:text-sm opacity-80 max-w-md mx-auto mb-7 leading-relaxed">
+                Portal dokumentasi dan kunci jawaban Pendidikan Agama Islam yang hanya dapat diakses oleh lingkaran terpercaya.
+            </p>
+
+            <!-- Daftar Teman yang Haykal Percayai -->
+            <div class="liquid-glass-card rounded-3xl p-4 sm:p-5 mb-8 text-left">
+                <div class="flex items-center justify-between mb-3">
+                    <span class="text-xs font-bold uppercase tracking-wider opacity-80 flex items-center gap-1.5">
+                        <svg class="w-4 h-4 text-sky-400" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.34 9.67-8 11.317C5.34 16.67 2 12.225 2 7c0-.682.057-1.35.166-2.001zm11.541 3.708a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                        </svg>
+                        Teman yang Haykal Percayai
+                    </span>
+                    <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-white/15 border border-white/25">9 Anggota</span>
+                </div>
+                
+                <div class="flex flex-wrap gap-2">
+                    <span class="px-3.5 py-1.5 rounded-2xl text-xs sm:text-sm font-semibold bg-white/15 border border-white/30 shadow-sm">Adi</span>
+                    <span class="px-3.5 py-1.5 rounded-2xl text-xs sm:text-sm font-semibold bg-white/15 border border-white/30 shadow-sm">Arip</span>
+                    <span class="px-3.5 py-1.5 rounded-2xl text-xs sm:text-sm font-semibold bg-white/15 border border-white/30 shadow-sm">Angel</span>
+                    <span class="px-3.5 py-1.5 rounded-2xl text-xs sm:text-sm font-semibold bg-white/15 border border-white/30 shadow-sm">Jeremi</span>
+                    <span class="px-3.5 py-1.5 rounded-2xl text-xs sm:text-sm font-semibold bg-white/15 border border-white/30 shadow-sm">Firjani</span>
+                    <span class="px-3.5 py-1.5 rounded-2xl text-xs sm:text-sm font-semibold bg-white/15 border border-white/30 shadow-sm">Azzam</span>
+                    <span class="px-3.5 py-1.5 rounded-2xl text-xs sm:text-sm font-semibold bg-white/15 border border-white/30 shadow-sm">Daffa</span>
+                    <span class="px-3.5 py-1.5 rounded-2xl text-xs sm:text-sm font-semibold bg-white/15 border border-white/30 shadow-sm">Ragil</span>
+                    <span class="px-3.5 py-1.5 rounded-2xl text-xs sm:text-sm font-semibold bg-white/15 border border-white/30 shadow-sm">Mirza</span>
+                </div>
+            </div>
+
+            <!-- Tombol Buka Jawaban -->
+            <button id="btn-open-password" type="button"
+                class="liquid-btn w-full sm:w-auto px-8 py-4 rounded-2xl text-base font-bold tracking-wide inline-flex items-center justify-center gap-3 cursor-pointer">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                </svg>
+                <span>buka jawaban</span>
+            </button>
+        </div>
+    </main>
+
+    <!-- =====================================================================
+         MODAL INPUT PASSWORD (TANPA MEMBOCORKAN PASSWORD)
+    ====================================================================== -->
+    <div id="password-modal" class="fixed inset-0 z-50 hidden items-center justify-center px-4 bg-black/50 backdrop-blur-md">
+        <div id="password-box" class="liquid-glass rounded-[2rem] w-full max-w-md p-6 sm:p-8 text-center shadow-2xl">
+            <div class="w-14 h-14 rounded-2xl bg-white/15 border border-white/30 flex items-center justify-center mx-auto mb-4 shadow-inner">
+                <svg class="w-7 h-7 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/>
+                </svg>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-bold mb-1.5">Verifikasi Akses</h2>
+            <p class="text-xs sm:text-sm opacity-80 mb-5">Masukkan kata sandi rahasia untuk membuka kunci jawaban.</p>
+
+            <form id="password-form" class="space-y-4">
+                <input id="password-input" type="password" autocomplete="off" placeholder="Ketik password di sini..."
+                    class="w-full px-4 py-3.5 rounded-2xl bg-white/15 border border-white/35 text-center text-base font-bold tracking-widest placeholder:font-normal placeholder:tracking-normal placeholder:opacity-60 focus:outline-none focus:ring-2 focus:ring-sky-400 transition">
+
+                <!-- Pesan Error Jika Password Salah -->
+                <div id="password-error" class="hidden p-3.5 rounded-2xl bg-rose-500/25 border border-rose-400/50 text-rose-100 text-xs sm:text-sm font-semibold leading-relaxed">
+                    Yaaaa kasihan gk tau paswordnya pasti kepengen lihat jawabannya
+                </div>
+
+                <div class="flex gap-2.5 pt-1">
+                    <button type="button" id="btn-cancel-password"
+                        class="w-1/3 py-3 rounded-2xl text-xs sm:text-sm font-semibold bg-white/10 hover:bg-white/20 border border-white/25 transition cursor-pointer">
+                        Batal
+                    </button>
+                    <button type="submit"
+                        class="liquid-btn w-2/3 py-3 rounded-2xl text-xs sm:text-sm font-bold cursor-pointer">
+                        Masuk Sekarang
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         SECTION 2: LOADING 20 DETIK ("memuat web")
+    ====================================================================== -->
+    <section id="screen-loading" class="fixed inset-0 z-40 hidden flex-col items-center justify-center px-5">
+        <div class="liquid-glass rounded-[2.25rem] w-full max-w-md p-8 text-center shadow-2xl">
+            <!-- Spinner Kaca Modern -->
+            <div class="relative w-20 h-20 mx-auto mb-6">
+                <div class="absolute inset-0 rounded-full border-4 border-white/15"></div>
+                <div class="absolute inset-0 rounded-full border-4 border-t-sky-400 border-r-indigo-400 border-b-transparent border-l-transparent animate-spin"></div>
+                <div class="absolute inset-0 flex items-center justify-center font-extrabold text-base" id="loading-seconds">20s</div>
+            </div>
+
+            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mb-2">memuat web</h2>
+            <p class="text-xs sm:text-sm opacity-75 mb-6">Menyiapkan ruang privat & sinkronisasi audio...</p>
+
+            <!-- Progress Bar Liquid Glass -->
+            <div class="w-full h-3.5 rounded-full bg-white/15 border border-white/25 p-0.5 overflow-hidden mb-2">
+                <div id="loading-bar" class="h-full rounded-full bg-gradient-to-r from-sky-400 via-blue-500 to-indigo-500 transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <div class="flex justify-between text-[11px] font-semibold opacity-80">
+                <span>Memverifikasi Tim Haykal</span>
+                <span id="loading-percent">0%</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 3: SEGMEN KATA-KATA SAD (CINEMATIC & LAMBAT + SKIP)
+    ====================================================================== -->
+    <section id="screen-sad" class="fixed inset-0 z-40 hidden flex-col items-center justify-center px-5">
+        <div class="liquid-glass rounded-[2.25rem] w-full max-w-2xl p-7 sm:p-12 text-center shadow-2xl relative">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-white/15 border border-white/25 text-[11px] font-semibold uppercase tracking-widest opacity-80 mb-6">
+                Catatan Hati • <span id="sad-counter">1 / 5</span>
+            </span>
+
+            <div class="min-h-[150px] sm:min-h-[170px] flex items-center justify-center">
+                <blockquote id="sad-quote-display" class="sad-quote-text sad-hidden text-lg sm:text-2xl font-semibold italic leading-relaxed px-2">
+                    "..."
+                </blockquote>
+            </div>
+
+            <div class="mt-8 flex items-center justify-between gap-4 border-t border-white/20 pt-5">
+                <p class="text-[11px] sm:text-xs opacity-70 text-left">Pergantian kalimat otomatis secara perlahan...</p>
+                <button id="btn-skip-sad" type="button"
+                    class="px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold bg-white/20 hover:bg-white/30 border border-white/40 transition flex items-center gap-1.5 shrink-0 cursor-pointer">
+                    <span>Skip</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M13 5l7 7-7 7M5 5l7 7-7 7"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 4: HALAMAN KUNCI JAWABAN PAI (BAB 1 - 4, NO. 1 - 50)
+    ====================================================================== -->
+    <section id="screen-answers" class="hidden min-h-screen pt-24 pb-16 px-4 sm:px-6">
+        <div class="max-w-4xl mx-auto space-y-6">
+            
+            <!-- Header Utama Halaman Jawaban -->
+            <div class="liquid-glass rounded-[2.25rem] p-6 sm:p-8 text-center shadow-2xl">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-xs font-bold mb-3">
+                    <span>✓ Akses Diterima • 50 Soal Lengkap</span>
+                </div>
+                <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight mb-2">Kunci Jawaban PAI Lengkap</h1>
+                <p class="text-xs sm:text-sm opacity-80 max-w-xl mx-auto mb-6">
+                    Disusun eksklusif oleh <strong>Haykal Putra Ramadhan</strong> bersama <strong>Adi, Arip, Angel, Jeremi, Firjani, Azzam, Daffa, Ragil, dan Mirza</strong>.
+                </p>
+
+                <!-- Kotak Pencarian & Filter Bab -->
+                <div class="flex flex-col sm:flex-row gap-3 max-w-2xl mx-auto">
+                    <div class="relative flex-1">
+                        <input id="search-input" type="text" placeholder="Cari nomor soal, kata kunci, atau jawaban..."
+                            class="w-full pl-10 pr-4 py-3 rounded-2xl bg-white/15 border border-white/30 text-xs sm:text-sm placeholder:opacity-70 focus:outline-none focus:ring-2 focus:ring-sky-400">
+                        <svg class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
+                    </div>
+                    <select id="bab-filter"
+                        class="px-4 py-3 rounded-2xl bg-white/15 border border-white/30 text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-sky-400 cursor-pointer">
+                        <option value="all" class="bg-slate-900 text-white">Semua Bab (1 - 50)</option>
+                        <option value="1" class="bg-slate-900 text-white">Bab 1: Melestarikan Alam (1-10)</option>
+                        <option value="2" class="bg-slate-900 text-white">Bab 2: Kitab-Kitab Allah (11-20)</option>
+                        <option value="3" class="bg-slate-900 text-white">Bab 3: Amanah & Jujur (21-30)</option>
+                        <option value="4" class="bg-slate-900 text-white">Bab 4: Shalat Gerhana & Jenazah (31-50)</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Kontainer Daftar Bab & Soal Jawaban -->
+            <div id="answers-container" class="space-y-8">
+                <!-- Diisi otomatis secara terstruktur melalui JavaScript -->
+            </div>
+
+            <!-- Footer Kaca -->
+            <footer class="liquid-glass rounded-3xl p-5 text-center text-xs opacity-80">
+                <p class="font-bold">di buat oleh haykal putra ramadhan dan timnya</p>
+                <p class="mt-1">Adi • Arip • Angel • Jeremi • Firjani • Azzam • Daffa • Ragil • Mirza</p>
+            </footer>
+        </div>
+    </section>
+
+    <script>
+        /* =========================================================================
+           1. DATA KATA-KATA SAD (CINEMATIC & LAMBAT)
+        ========================================================================= */
+        const sadQuotes = [
+            "“Tidak semua yang datang membawa senyum benar-benar tulus menjaga kepercayaan; sebagian hanya singgah saat membutuhkan.”",
+            "“Perjuangan sering kali terasa sepi, tapi kesetiaan dari beberapa teman sejati sudah cukup untuk menguatkan langkah.”",
+            "“Kita belajar dewasa bukan dari banyaknya teman di saat senang, melainkan dari siapa yang tetap bertahan saat keadaan sulit.”",
+            "“Pengkhianatan mengajarkan kita untuk lebih berhati-hati, namun kepercayaan yang terjaga adalah harta yang paling mahal.”",
+            "“Terima kasih untuk kalian yang tetap berdiri di barisan yang sama, menjaga amanah tanpa pernah berpaling.”"
+        ];
+
+        /* =========================================================================
+           2. DATA LENGKAP 50 SOAL & KUNCI JAWABAN PAI (BAB 1 - BAB 4)
+        ========================================================================= */
+        const paiChapters = [
+            {
+                bab: 1,
+                title: "Bab 1: Melestarikan Alam, Menjaga Kehidupan",
+                items: [
+                    { no: 1, q: "Perhatikan potongan ayat: ظَهَرَ الْفَسَادُ ... (QS. ar-Rum/30: 41). Arti dari kata al-fasad adalah...", a: "Kerusakan (kerusakan di darat dan di laut akibat ulah tangan manusia)." },
+                    { no: 2, q: "Sebagai khalifah di bumi, manusia memiliki tanggung jawab utama terhadap alam yaitu...", a: "Menjaga, merawat, mengelola, dan melestarikan alam agar tidak rusak." },
+                    { no: 3, q: "Salah satu contoh bentuk rasa syukur terhadap nikmat alam yang diberikan oleh Allah Swt. adalah...", a: "Memanfaatkan sumber daya alam secukupnya (tidak berlebihan) dan menjaga kelestariannya." },
+                    { no: 4, q: "Perilaku berikut yang menunjukkan sikap menjaga lingkungan sekolah adalah...", a: "Membuang sampah pada tempatnya, merawat tanaman sekolah, dan mengikuti piket kebersihan." },
+                    { no: 5, q: "Surat Al-A'raf ayat 56 melarang manusia untuk...", a: "Membuat kerusakan di muka bumi setelah Allah memperbaikinya." },
+                    { no: 6, q: "Tujuan utama Allah Swt. menciptakan alam semesta beserta isinya adalah...", a: "Untuk kemaslahatan/kebutuhan hidup manusia serta menjadi tanda kebesaran Allah agar manusia beribadah dan bersyukur kepada-Nya." },
+                    { no: 7, q: "Dampak negatif dari penebangan hutan secara liar (illegal logging) adalah...", a: "Banjir, tanah longsor, kekeringan, serta punahnya habitat flora dan fauna." },
+                    { no: 8, q: "Sikap seorang pelajar muslim terhadap pemakaian plastik sekali pakai sebaiknya adalah...", a: "Mengurangi penggunaannya (membawa botol minum/wadah sendiri) dan mendaur ulang sampah plastik." },
+                    { no: 9, q: "Menjaga kebersihan sebagian dari...", a: "Iman (An-nadhafatu minal iman)." },
+                    { no: 10, q: "Peran manusia di muka bumi menurut konsep Islam adalah sebagai...", a: "Khalifah (pemimpin/pengelola bumi) dan Abdullah (hamba Allah)." }
+                ]
+            },
+            {
+                bab: 2,
+                title: "Bab 2: Meyakini Kitab-Kitab Allah",
+                items: [
+                    { no: 11, q: "Iman kepada kitab-kitab Allah Swt. merupakan rukun iman yang ke...", a: "3 (Ketiga)." },
+                    { no: 12, q: "Kitab suci yang diturunkan kepada Nabi Musa a.s. menggunakan bahasa Ibrani adalah...", a: "Kitab Taurat." },
+                    { no: 13, q: "Kitab Zabur diturunkan oleh Allah Swt. kepada Nabi...", a: "Nabi Daud a.s." },
+                    { no: 14, q: "Kitab Injil diturunkan kepada Nabi Isa a.s. dengan menggunakan bahasa...", a: "Bahasa Suryani." },
+                    { no: 15, q: "Perbedaan antara kitab dan shuhuf adalah...", a: "Kitab isinya lebih lengkap dan dibukukan, sedangkan shuhuf berupa lembaran-lembaran wahyu terpisah yang isinya lebih ringkas." },
+                    { no: 16, q: "Kitab suci Al-Qur'an diturunkan kepada Nabi Muhammad saw. sebagai penyempurna kitab-kitab sebelumnya dan sebagai pedoman hidup hingga...", a: "Akhir zaman (Hari Kiamat)." },
+                    { no: 17, q: "Meyakini kitab-kitab Allah Swt. secara tafsili artinya...", a: "Meyakini secara rinci dengan mengetahui nama kitabnya beserta nama rasul yang menerimanya." },
+                    { no: 18, q: "Sikap seorang muslim terhadap kitab-kitab suci sebelum Al-Qur'an adalah...", a: "Mempercayai dan meyakini bahwa kitab-kitab tersebut benar-benar berasal dari Allah Swt., namun syariat yang diamalkan tetap mengikuti Al-Qur'an." },
+                    { no: 19, q: "Al-Qur'an memiliki beberapa nama lain (Asmaul Qur'an), salah satunya adalah Al-Furqan yang berarti...", a: "Pembeda (pembeda antara yang hak/benar dan yang batil/salah)." },
+                    { no: 20, q: "Kitab Taurat diturunkan di daerah...", a: "Bukit Sinai (Thursina), Mesir." }
+                ]
+            },
+            {
+                bab: 3,
+                title: "Bab 3: Menjadi Pribadi Berintegritas dengan Sifat Amanah dan Jujur",
+                items: [
+                    { no: 21, q: "Secara bahasa, kata amanah berarti...", a: "Dapat dipercaya (atau titipan/pesan yang harus dijaga)." },
+                    { no: 22, q: "Berikut ini merupakan contoh perilaku amanah dalam kehidupan sehari-hari adalah...", a: "Menyampaikan pesan/titipan kepada yang berhak, menjaga rahasia teman, dan mengerjakan tugas dengan tanggung jawab." },
+                    { no: 23, q: "Lawan kata dari sifat jujur (shiddiq) adalah...", a: "Dusta / Bohong (kadzib)." },
+                    { no: 24, q: "Sikap apabila seseorang diberi amanah adalah...", a: "Menjaga dan melaksanakannya dengan penuh tanggung jawab serta tidak mengkhianatinya." },
+                    { no: 25, q: "Dampak positif dari memiliki sifat jujur bagi diri sendiri adalah...", a: "Hati menjadi tenang, dipercaya orang lain, dan dicintai Allah Swt." },
+                    { no: 26, q: "Amanah yang paling besar dan mendasar bagi setiap manusia adalah amanah dari Allah Swt. berupa...", a: "Menjalankan perintah-Nya dan menjauhi larangan-Nya (beribadah serta menjaga kehidupan/agama)." },
+                    { no: 27, q: "Kejujuran dalam ucapan berarti...", a: "Mengatakan sesuatu sesuai dengan kenyataan/fakta yang sebenarnya tanpa ditambah atau dikurangi." },
+                    { no: 28, q: "Orang yang tidak bisa menjaga amanah disebut sebagai orang yang...", a: "Khianat (pengkhianat)." },
+                    { no: 29, q: "Salah satu ciri orang munafik menurut hadis Nabi Muhammad saw. adalah...", a: "Apabila berkata ia dusta, apabila berjanji ia mengingkari, dan apabila dipercaya (diberi amanah) ia berkhianat." },
+                    { no: 30, q: "Integritas diri dapat diartikan sebagai...", a: "Keselarasan antara hati, pikiran, perkataan, dan perbuatan yang berpegang teguh pada nilai kejujuran dan moral." }
+                ]
+            },
+            {
+                bab: 4,
+                title: "Bab 4: Shalat Gerhana, Shalat Istisqa, dan Shalat Jenazah",
+                items: [
+                    { no: 31, q: "Shalat sunnah yang dilakukan ketika terjadi peristiwa gerhana matahari atau gerhana bulan disebut...", a: "Shalat Kusuf (gerhana matahari) dan Shalat Khusuf (gerhana bulan) / Shalat Gerhana." },
+                    { no: 32, q: "Shalat gerhana bulan disebut juga dengan shalat...", a: "Shalat Khusuf." },
+                    { no: 33, q: "Berapa kali ruku' yang dilakukan dalam setiap rakaat pada pelaksanaan shalat gerhana matahari atau bulan?", a: "2 (dua) kali ruku' (total 4 kali ruku' dalam 2 rakaat)." },
+                    { no: 34, q: "Hukum melaksanakan shalat gerhana (kusuf/khusuf) adalah...", a: "Sunnah Muakkad (sunnah yang sangat dianjurkan)." },
+                    { no: 35, q: "Shalat sunnah yang dikerjakan untuk memohon turunnya hujan kepada Allah Swt. disebut...", a: "Shalat Istisqa." },
+                    { no: 36, q: "Sebelum melaksanakan shalat Istisqa, biasanya dianjurkan untuk melakukan...", a: "Berpuasa selama 3 atau 4 hari, bertaubat, memperbanyak istighfar, dan bersedekah." },
+                    { no: 37, q: "Hukum melaksanakan shalat jenazah bagi seorang muslim yang meninggal dunia adalah...", a: "Fardhu Kifayah." },
+                    { no: 38, q: "Shalat jenazah berbeda dengan shalat wajib karena shalat jenazah dilaksanakan...", a: "Tanpa ruku', tanpa sujud, tanpa i'tidal, dan tanpa duduk di antara dua sujud (hanya berdiri dengan 4 kali takbir)." },
+                    { no: 39, q: "Pada shalat jenazah, takbir yang dilakukan sebanyak...", a: "4 (empat) kali takbir." },
+                    { no: 40, q: "Bacaan Surat Al-Fatihah pada shalat jenazah dibaca setelah takbir yang ke...", a: "1 (Pertama)." },
+                    { no: 41, q: "Doa khusus untuk jenazah agar diampuni dosanya dan diberikan rahmat dibaca setelah takbir yang ke...", a: "3 (Ketiga)." },
+                    { no: 42, q: "Posisi imam saat menyalati jenazah laki-laki dewasa adalah berdiri sejajar dengan...", a: "Kepala jenazah." },
+                    { no: 43, q: "Posisi imam saat menyalati jenazah perempuan adalah berdiri sejajar dengan...", a: "Bagian tengah tubuh (perut/pinggang) jenazah." },
+                    { no: 44, q: "Setelah takbir keempat pada shalat jenazah, amalan yang dilakukan sebelum salam adalah...", a: "Membaca doa untuk jenazah dan keluarga yang ditinggalkan (Allahumma laa tahrimnaa ajrahu wa laa taftinnaa ba'dahu waghfir lanaa wa lahu)." },
+                    { no: 45, q: "Shalat Istisqa dikerjakan sebanyak...", a: "2 (dua) rakaat." },
+                    { no: 46, q: "Pada saat khutbah shalat Istisqa, khatib disunnahkan untuk...", a: "Memperbanyak istighfar (9 kali pada khutbah pertama dan 7 kali pada khutbah kedua) serta membalikkan posisi selendang/sorban (rida')." },
+                    { no: 47, q: "Shalat gerhana dilaksanakan secara...", a: "Berjamaah (di masjid atau tanah lapang, meski boleh juga munfarid/sendiri)." },
+                    { no: 48, q: "Manakah pernyataan yang benar mengenai shalat gerhana?", a: "Dilaksanakan 2 rakaat dengan 4 kali ruku' dan 4 kali sujud, bacaan ayat Al-Qur'an panjang dan dikeraskan (jahr), serta diikuti dua khutbah." },
+                    { no: 49, q: "Kewajiban seorang muslim terhadap jenazah sesama muslim yang meninggal ada empat perkara, yaitu...", a: "Memandikan, mengafani, menyalati, dan menguburkan." },
+                    { no: 50, q: "Ketika mendengar kabar duka atas meninggalnya seseorang, ucapan (istirja') yang dianjurkan untuk dibaca adalah...", a: "Inna lillahi wa inna ilaihi raji'un (اِنَّا لِلّٰهِ وَاِنَّآ اِلَيْهِ رٰجِعُوْنَ)." }
+                ]
+            }
+        ];
+
+        /* =========================================================================
+           3. SISTEM AUDIO NON-STOP (10 LAGU + ANTI-PAUSE + FALLBACK SYNTH)
+        ========================================================================= */
+        const bgAudio = document.getElementById('bg-audio');
+        const songList = [
+            { id: 1, name: "Lagu 1 (Utama)", file: "lagu.mp3", notes: ["C4", "E4", "G4", "B4"] },
+            { id: 2, name: "Lagu 2", file: "lagu2.mp3", notes: ["A3", "C4", "E4", "G4"] },
+            { id: 3, name: "Lagu 3", file: "lagu3.mp3", notes: ["F3", "A3", "C4", "E4"] },
+            { id: 4, name: "Lagu 4", file: "lagu4.mp3", notes: ["D3", "F3", "A3", "C4"] },
+            { id: 5, name: "Lagu 5", file: "lagu5.mp3", notes: ["G3", "B3", "D4", "F#4"] },
+            { id: 6, name: "Lagu 6", file: "lagu6.mp3", notes: ["E3", "G3", "B3", "D4"] },
+            { id: 7, name: "Lagu 7", file: "lagu7.mp3", notes: ["C4", "D4", "G4", "A4"] },
+            { id: 8, name: "Lagu 8", file: "lagu8.mp3", notes: ["A3", "B3", "E4", "G4"] },
+            { id: 9, name: "Lagu 9", file: "lagu9.mp3", notes: ["F3", "G3", "C4", "E4"] },
+            { id: 10, name: "Lagu 10", file: "lagu10.mp3", notes: ["D4", "F#4", "A4", "C#5"] }
+        ];
+
+        let currentTrackId = 1;
+        let audioUnlocked = false;
+        let fallbackLoop = null;
+        let fallbackSynth = null;
+
+        // Mencegah lagu dihentikan oleh event pause sistem/media key
+        bgAudio.addEventListener('pause', () => {
+            if (audioUnlocked && !fallbackLoop) {
+                bgAudio.play().catch(() => {});
+            }
+        });
+
+        // Fallback Ambient Synth menggunakan Tone.js jika file lagu2-10 belum ada di folder
+        function stopFallbackSynth() {
+            if (fallbackLoop) {
+                fallbackLoop.stop();
+                fallbackLoop.dispose();
+                fallbackLoop = null;
+            }
+        }
+
+        async function startFallbackSynth(track) {
+            try {
+                await Tone.start();
+                stopFallbackSynth();
+                if (!fallbackSynth) {
+                    fallbackSynth = new Tone.PolySynth(Tone.Synth, {
+                        oscillator: { type: "sine" },
+                        envelope: { attack: 1.2, decay: 0.8, sustain: 0.6, release: 2.5 }
+                    }).toDestination();
+                    fallbackSynth.volume.value = -14;
+                }
+                let step = 0;
+                fallbackLoop = new Tone.Loop((time) => {
+                    const note = track.notes[step % track.notes.length];
+                    fallbackSynth.triggerAttackRelease(note, "2n", time);
+                    step++;
+                }, "1.8s").start(0);
+                Tone.Transport.start();
+            } catch (e) {}
+        }
+
+        function playTrack(trackId) {
+            currentTrackId = trackId;
+            const track = songList.find(t => t.id === trackId) || songList[0];
+            document.getElementById('current-song-label').textContent = `${track.name} • ${track.file} (Non-Stop)`;
+            renderSongButtons();
+
+            stopFallbackSynth();
+            bgAudio.src = track.file;
+            bgAudio.loop = true;
+
+            const playPromise = bgAudio.play();
+            if (playPromise !== undefined) {
+                playPromise.then(() => {
+                    audioUnlocked = true;
+                }).catch(() => {
+                    // Jika lagu2-10 tidak ditemukan di folder, putar lagu.mp3 atau ambient synth
+                    if (trackId !== 1) {
+                        bgAudio.src = "lagu.mp3";
+                        bgAudio.play().catch(() => startFallbackSynth(track));
+                    } else {
+                        startFallbackSynth(track);
+                    }
+                });
+            }
+        }
+
+        // Jika file lagu2-10 error saat load, otomatis fallback ke lagu.mp3 utama agar tetap non-stop
+        bgAudio.addEventListener('error', () => {
+            if (currentTrackId !== 1) {
+                const track = songList.find(t => t.id === currentTrackId);
+                bgAudio.src = "lagu.mp3";
+                bgAudio.play().catch(() => {
+                    if (track) startFallbackSynth(track);
+                });
+            }
+        });
+
+        function renderSongButtons() {
+            const grid = document.getElementById('song-grid');
+            grid.innerHTML = songList.map(song => {
+                const active = song.id === currentTrackId;
+                return `
+                    <button type="button" onclick="playTrack(${song.id})"
+                        class="px-2.5 py-2 rounded-xl text-[11px] font-bold border transition cursor-pointer truncate ${
+                            active 
+                            ? 'bg-sky-500/40 border-sky-300 text-white shadow-md' 
+                            : 'bg-white/10 border-white/25 hover:bg-white/25'
+                        }">
+                        🎵 ${song.name}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        /* =========================================================================
+           4. KONTROL PANEL ATAS, TEMA (GELAP/TERANG) & CUACA (HUJAN PETIR/CERAH)
+        ========================================================================= */
+        const togglePanelBtn = document.getElementById('toggle-control-panel');
+        const panelBody = document.getElementById('control-panel-body');
+        const togglePanelText = document.getElementById('toggle-panel-text');
+        const togglePanelIcon = document.getElementById('toggle-panel-icon');
+
+        togglePanelBtn.addEventListener('click', () => {
+            const isHidden = panelBody.classList.contains('hidden');
+            if (isHidden) {
+                panelBody.classList.remove('hidden');
+                togglePanelText.textContent = 'Tutup';
+                togglePanelIcon.style.transform = 'rotate(180deg)';
+            } else {
+                panelBody.classList.add('hidden');
+                togglePanelText.textContent = 'Buka Kontrol';
+                togglePanelIcon.style.transform = 'rotate(0deg)';
+            }
+        });
+
+        let currentTheme = 'dark';
+        let currentWeather = 'sunny';
+
+        function updateEnvLabel() {
+            const themeText = currentTheme === 'dark' ? 'Mode Gelap (Malam)' : 'Mode Terang';
+            const weatherText = currentWeather === 'rain' ? 'Cuaca Hujan & Petir' : 'Cuaca Cerah';
+            document.getElementById('current-env-label').textContent = `${themeText} • ${weatherText}`;
+        }
+
+        function setThemeMode(mode) {
+            currentTheme = mode;
+            const htmlEl = document.documentElement;
+            if (mode === 'dark') {
+                htmlEl.classList.add('dark');
+                htmlEl.classList.remove('light');
+                document.getElementById('btn-mode-dark').classList.add('ring-2', 'ring-sky-400');
+                document.getElementById('btn-mode-light').classList.remove('ring-2', 'ring-sky-400');
+            } else {
+                htmlEl.classList.add('light');
+                htmlEl.classList.remove('dark');
+                document.getElementById('btn-mode-light').classList.add('ring-2', 'ring-sky-400');
+                document.getElementById('btn-mode-dark').classList.remove('ring-2', 'ring-sky-400');
+            }
+            updateEnvLabel();
+        }
+
+        // Animasi Hujan & Kilatan Petir Canvas
+        const rainCanvas = document.getElementById('rain-canvas');
+        const rainCtx = rainCanvas.getContext('2d');
+        const lightningEl = document.getElementById('lightning-flash');
+        let raindrops = [];
+        let lightningTimer = null;
+
+        function resizeRainCanvas() {
+            rainCanvas.width = window.innerWidth;
+            rainCanvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeRainCanvas);
+        resizeRainCanvas();
+
+        for (let i = 0; i < 160; i++) {
+            raindrops.push({
+                x: Math.random() * window.innerWidth,
+                y: Math.random() * window.innerHeight,
+                len: Math.random() * 22 + 12,
+                speed: Math.random() * 10 + 14,
+                opacity: Math.random() * 0.45 + 0.2
+            });
+        }
+
+        function animateRain() {
+            rainCtx.clearRect(0, 0, rainCanvas.width, rainCanvas.height);
+            if (currentWeather === 'rain') {
+                rainCtx.strokeStyle = 'rgba(203, 213, 225, 0.55)';
+                rainCtx.lineWidth = 1.3;
+                rainCtx.lineCap = 'round';
+
+                for (let drop of raindrops) {
+                    rainCtx.beginPath();
+                    rainCtx.moveTo(drop.x, drop.y);
+                    rainCtx.lineTo(drop.x - 2.5, drop.y + drop.len);
+                    rainCtx.stroke();
+
+                    drop.y += drop.speed;
+                    drop.x -= 1.8;
+                    if (drop.y > rainCanvas.height) {
+                        drop.y = -25;
+                        drop.x = Math.random() * (rainCanvas.width + 100);
+                    }
+                }
+            }
+            requestAnimationFrame(animateRain);
+        }
+        animateRain();
+
+        function triggerLightning() {
+            if (currentWeather !== 'rain') return;
+            lightningEl.style.opacity = '0.75';
+            setTimeout(() => { lightningEl.style.opacity = '0'; }, 90);
+            setTimeout(() => {
+                if (currentWeather === 'rain') lightningEl.style.opacity = '0.45';
+            }, 170);
+            setTimeout(() => { lightningEl.style.opacity = '0'; }, 280);
+
+            const nextFlash = Math.random() * 4500 + 2500;
+            lightningTimer = setTimeout(triggerLightning, nextFlash);
+        }
+
+        function setWeatherMode(weather) {
+            currentWeather = weather;
+            clearTimeout(lightningTimer);
+            lightningEl.style.opacity = '0';
+
+            if (weather === 'rain') {
+                document.body.classList.add('weather-rain');
+                document.body.classList.remove('weather-sunny');
+                document.getElementById('btn-weather-rain').classList.add('ring-2', 'ring-sky-400', 'bg-sky-500/30');
+                document.getElementById('btn-weather-sunny').classList.remove('ring-2', 'ring-sky-400', 'bg-sky-500/30');
+                lightningTimer = setTimeout(triggerLightning, 1200);
+            } else {
+                document.body.classList.add('weather-sunny');
+                document.body.classList.remove('weather-rain');
+                document.getElementById('btn-weather-sunny').classList.add('ring-2', 'ring-sky-400', 'bg-sky-500/30');
+                document.getElementById('btn-weather-rain').classList.remove('ring-2', 'ring-sky-400', 'bg-sky-500/30');
+            }
+            updateEnvLabel();
+        }
+
+        /* =========================================================================
+           5. SISTEM PASSWORD, FULLSCREEN, LOADING 20 DETIK & KATA-KATA SAD
+        ========================================================================= */
+        const btnOpenPassword = document.getElementById('btn-open-password');
+        const passwordModal = document.getElementById('password-modal');
+        const passwordBox = document.getElementById('password-box');
+        const passwordForm = document.getElementById('password-form');
+        const passwordInput = document.getElementById('password-input');
+        const passwordError = document.getElementById('password-error');
+        const btnCancelPassword = document.getElementById('btn-cancel-password');
+
+        btnOpenPassword.addEventListener('click', () => {
+            passwordModal.classList.remove('hidden');
+            passwordModal.classList.add('flex');
+            passwordError.classList.add('hidden');
+            passwordInput.value = '';
+            setTimeout(() => passwordInput.focus(), 100);
+        });
+
+        btnCancelPassword.addEventListener('click', () => {
+            passwordModal.classList.add('hidden');
+            passwordModal.classList.remove('flex');
+        });
+
+        function enterFullscreen() {
+            const elem = document.documentElement;
+            if (elem.requestFullscreen) {
+                elem.requestFullscreen().catch(() => {});
+            } else if (elem.webkitRequestFullscreen) {
+                elem.webkitRequestFullscreen();
+            } else if (elem.msRequestFullscreen) {
+                elem.msRequestFullscreen();
+            }
+        }
+
+        passwordForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const val = passwordInput.value.trim();
+
+            if (val.toUpperCase() === 'PAI') {
+                // Tutup modal, aktifkan Fullscreen, dan putar lagu.mp3 non-stop
+                passwordModal.classList.add('hidden');
+                passwordModal.classList.remove('flex');
+                enterFullscreen();
+                playTrack(1);
+                startTwentySecondLoading();
+            } else {
+                // Password salah -> tampilkan pesan khusus dengan animasi shake
+                passwordError.classList.remove('hidden');
+                passwordBox.classList.remove('animate-shake');
+                void passwordBox.offsetWidth; // trigger reflow
+                passwordBox.classList.add('animate-shake');
+                passwordInput.value = '';
+                passwordInput.focus();
+            }
+        });
+
+        // Loading Tepat 20 Detik ("memuat web")
+        function startTwentySecondLoading() {
+            document.getElementById('screen-home').classList.add('hidden');
+            const loadingScreen = document.getElementById('screen-loading');
+            loadingScreen.classList.remove('hidden');
+            loadingScreen.classList.add('flex');
+
+            const bar = document.getElementById('loading-bar');
+            const percentText = document.getElementById('loading-percent');
+            const secondsText = document.getElementById('loading-seconds');
+
+            const totalDuration = 20000; // 20 detik
+            const startTime = Date.now();
+
+            const interval = setInterval(() => {
+                const elapsed = Date.now() - startTime;
+                const progress = Math.min((elapsed / totalDuration) * 100, 100);
+                const remaining = Math.max(Math.ceil((totalDuration - elapsed) / 1000), 0);
+
+                bar.style.width = `${progress}%`;
+                percentText.textContent = `${Math.floor(progress)}%`;
+                secondsText.textContent = `${remaining}s`;
+
+                if (elapsed >= totalDuration) {
+                    clearInterval(interval);
+                    loadingScreen.classList.add('hidden');
+                    loadingScreen.classList.remove('flex');
+                    startSadQuotesSequence();
+                }
+            }, 100);
+        }
+
+        // Segmen Kata-Kata Sad (Lambat & Sinematik)
+        let sadIndex = 0;
+        let sadSequenceTimeout = null;
+        let sadFadeTimeout = null;
+
+        function startSadQuotesSequence() {
+            const sadScreen = document.getElementById('screen-sad');
+            sadScreen.classList.remove('hidden');
+            sadScreen.classList.add('flex');
+            sadIndex = 0;
+            showNextSadQuote();
+        }
+
+        function showNextSadQuote() {
+            if (sadIndex >= sadQuotes.length) {
+                revealAnswersCinematic();
+                return;
+            }
+
+            const quoteEl = document.getElementById('sad-quote-display');
+            const counterEl = document.getElementById('sad-counter');
+
+            counterEl.textContent = `${sadIndex + 1} / ${sadQuotes.length}`;
+            quoteEl.classList.remove('sad-visible');
+            quoteEl.classList.add('sad-hidden');
+
+            sadFadeTimeout = setTimeout(() => {
+                quoteEl.textContent = sadQuotes[sadIndex];
+                quoteEl.classList.remove('sad-hidden');
+                quoteEl.classList.add('sad-visible');
+
+                // Durasi tampil lambat: 6.5 detik per kutipan sebelum memudar ke kutipan berikutnya
+                sadSequenceTimeout = setTimeout(() => {
+                    sadIndex++;
+                    showNextSadQuote();
+                }, 6500);
+            }, 800);
+        }
+
+        document.getElementById('btn-skip-sad').addEventListener('click', () => {
+            clearTimeout(sadSequenceTimeout);
+            clearTimeout(sadFadeTimeout);
+            revealAnswersCinematic();
+        });
+
+        // Masuk ke Halaman Jawaban dengan Animasi Elegan Cinematic
+        function revealAnswersCinematic() {
+            const sadScreen = document.getElementById('screen-sad');
+            sadScreen.classList.add('hidden');
+            sadScreen.classList.remove('flex');
+
+            const answersScreen = document.getElementById('screen-answers');
+            answersScreen.classList.remove('hidden');
+            answersScreen.classList.add('cinematic-enter');
+
+            // Zoom halus pada background pp.jpg saat masuk ke jawaban
+            document.getElementById('bg-wallpaper').style.transform = 'scale(1.04)';
+            renderAnswers();
+        }
+
+        /* =========================================================================
+           6. RENDER KUNCI JAWABAN & FITUR PENCARIAN / FILTER BAB
+        ========================================================================= */
+        const answersContainer = document.getElementById('answers-container');
+        const searchInput = document.getElementById('search-input');
+        const babFilter = document.getElementById('bab-filter');
+
+        function renderAnswers() {
+            const query = searchInput.value.toLowerCase().trim();
+            const selectedBab = babFilter.value;
+
+            let html = '';
+
+            paiChapters.forEach(chapter => {
+                if (selectedBab !== 'all' && String(chapter.bab) !== selectedBab) return;
+
+                const filteredItems = chapter.items.filter(item => {
+                    if (!query) return true;
+                    return (
+                        String(item.no).includes(query) ||
+                        item.q.toLowerCase().includes(query) ||
+                        item.a.toLowerCase().includes(query)
+                    );
+                });
+
+                if (filteredItems.length === 0) return;
+
+                html += `
+                    <div class="space-y-4">
+                        <div class="liquid-glass rounded-2xl px-5 py-3.5 flex items-center justify-between">
+                            <h2 class="text-base sm:text-xl font-extrabold tracking-tight">${chapter.title}</h2>
+                            <span class="text-xs font-bold px-3 py-1 rounded-full bg-white/15 border border-white/25 shrink-0">${filteredItems.length} Soal</span>
+                        </div>
+
+                        <div class="grid grid-cols-1 gap-3.5">
+                            ${filteredItems.map(item => `
+                                <article class="liquid-glass-card rounded-3xl p-5 sm:p-6">
+                                    <div class="flex items-start gap-3.5">
+                                        <span class="w-8 h-8 sm:w-9 sm:h-9 rounded-2xl bg-sky-500/25 border border-sky-400/40 flex items-center justify-center text-xs sm:text-sm font-extrabold shrink-0 mt-0.5">
+                                            ${item.no}
+                                        </span>
+                                        <div class="space-y-2.5 flex-1">
+                                            <p class="text-sm sm:text-base font-semibold leading-relaxed opacity-95">${item.q}</p>
+                                            <div class="p-3.5 rounded-2xl bg-emerald-500/15 border border-emerald-400/35">
+                                                <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-300 block mb-0.5">Jawaban:</span>
+                                                <p class="text-sm sm:text-base font-bold leading-snug">${item.a}</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </article>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            });
+
+            if (!html) {
+                html = `
+                    <div class="liquid-glass rounded-3xl p-8 text-center">
+                        <p class="text-sm sm:text-base font-semibold opacity-80">Tidak ditemukan soal atau jawaban yang cocok dengan pencarian Anda.</p>
+                    </div>
+                `;
+            }
+
+            answersContainer.innerHTML = html;
+        }
+
+        searchInput.addEventListener('input', renderAnswers);
+        babFilter.addEventListener('change', renderAnswers);
+
+        // Inisialisasi Awal
+        renderSongButtons();
+        setThemeMode('dark');
+        setWeatherMode('sunny');
+    </script>
+</body>
+</html>
