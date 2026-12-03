@@ -1,0 +1,1353 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Jawaban SAS Kelas 8 — Haykal Putra Ramadhan & Tim</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+    <!-- Font Awesome untuk ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    animation: {
+                        'shake': 'shake 0.55s cubic-bezier(.36,.07,.19,.97) both',
+                        'float': 'float 6s ease-in-out infinite',
+                        'cinematic-in': 'cinematicIn 1.35s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+                        'fade-in-up': 'fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+                        'pulse-glow': 'pulseGlow 3s infinite',
+                    },
+                    keyframes: {
+                        shake: {
+                            '10%, 90%': { transform: 'translate3d(-2px, 0, 0)' },
+                            '20%, 80%': { transform: 'translate3d(4px, 0, 0)' },
+                            '30%, 50%, 70%': { transform: 'translate3d(-6px, 0, 0)' },
+                            '40%, 60%': { transform: 'translate3d(6px, 0, 0)' }
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-8px)' }
+                        },
+                        cinematicIn: {
+                            '0%': {
+                                opacity: '0',
+                                transform: 'scale(1.06) translateY(28px)',
+                                filter: 'blur(18px)'
+                            },
+                            '100%': {
+                                opacity: '1',
+                                transform: 'scale(1) translateY(0px)',
+                                filter: 'blur(0px)'
+                            }
+                        },
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(16px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' }
+                        },
+                        pulseGlow: {
+                            '0%, 100%': { boxShadow: '0 0 25px rgba(56, 189, 248, 0.25)' },
+                            '50%': { boxShadow: '0 0 42px rgba(99, 102, 241, 0.5)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Gaya Inti iOS Dark & Light Liquid Glass */
+        :root {
+            --glass-bg: rgba(15, 18, 28, 0.58);
+            --glass-card-bg: rgba(22, 26, 40, 0.52);
+            --glass-border: rgba(255, 255, 255, 0.16);
+            --glass-highlight: rgba(255, 255, 255, 0.28);
+            --glass-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.65), inset 0 1px 1px rgba(255, 255, 255, 0.22);
+        }
+
+        html.light-theme {
+            --glass-bg: rgba(245, 248, 255, 0.62);
+            --glass-card-bg: rgba(255, 255, 255, 0.68);
+            --glass-border: rgba(255, 255, 255, 0.72);
+            --glass-highlight: rgba(255, 255, 255, 0.92);
+            --glass-shadow: 0 20px 50px -12px rgba(15, 23, 42, 0.22), inset 0 1px 2px rgba(255, 255, 255, 0.9);
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            overflow-x: hidden;
+            background-color: #06080f;
+            color: #f8fafc;
+            transition: color 0.5s ease;
+        }
+
+        html.light-theme body {
+            color: #0f172a;
+        }
+
+        /* Lapisan Background Utama pp.jpg + Fallback Gradient */
+        #bg-wallpaper {
+            position: fixed;
+            inset: 0;
+            z-index: -4;
+            background-image:
+                radial-gradient(circle at 18% 22%, rgba(56, 189, 248, 0.35), transparent 45%),
+                radial-gradient(circle at 82% 75%, rgba(139, 92, 246, 0.35), transparent 50%),
+                linear-gradient(135deg, #070b19 0%, #111827 48%, #090d16 100%);
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            transition: transform 1.2s ease, filter 0.8s ease;
+        }
+
+        #bg-wallpaper-img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 1;
+            transition: opacity 0.6s ease, filter 0.8s ease;
+        }
+
+        /* Overlay Mode Gelap (Malam) vs Mode Terang (Siang) */
+        #theme-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: -3;
+            pointer-events: none;
+            transition: background 0.8s ease, backdrop-filter 0.8s ease;
+            background: linear-gradient(180deg, rgba(4, 7, 17, 0.62) 0%, rgba(6, 10, 24, 0.78) 100%);
+        }
+
+        html.light-theme #theme-overlay {
+            background: linear-gradient(180deg, rgba(224, 242, 254, 0.42) 0%, rgba(255, 255, 255, 0.55) 100%);
+        }
+
+        /* Efek Bintang Malam saat Mode Gelap */
+        #night-stars {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            pointer-events: none;
+            opacity: 0.75;
+            transition: opacity 0.8s ease;
+            background-image:
+                radial-gradient(1.5px 1.5px at 12% 18%, rgba(255,255,255,0.85) 50%, transparent 100%),
+                radial-gradient(1px 1px at 28% 42%, rgba(255,255,255,0.6) 50%, transparent 100%),
+                radial-gradient(2px 2px at 45% 15%, rgba(186,230,253,0.9) 50%, transparent 100%),
+                radial-gradient(1.5px 1.5px at 67% 32%, rgba(255,255,255,0.8) 50%, transparent 100%),
+                radial-gradient(1px 1px at 84% 12%, rgba(255,255,255,0.7) 50%, transparent 100%),
+                radial-gradient(1.5px 1.5px at 91% 54%, rgba(224,231,255,0.75) 50%, transparent 100%),
+                radial-gradient(1px 1px at 19% 76%, rgba(255,255,255,0.65) 50%, transparent 100%),
+                radial-gradient(1.5px 1.5px at 74% 81%, rgba(255,255,255,0.7) 50%, transparent 100%);
+        }
+
+        html.light-theme #night-stars {
+            opacity: 0;
+        }
+
+        /* Efek Cahaya Cerah saat Cuaca Cerah */
+        #sunny-glow {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.8s ease;
+            background: radial-gradient(circle at 85% 10%, rgba(253, 224, 71, 0.28), rgba(251, 146, 60, 0.08) 40%, transparent 70%);
+        }
+
+        body.weather-sunny #sunny-glow {
+            opacity: 1;
+        }
+
+        /* Canvas Cuaca Hujan & Petir */
+        #weather-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 40;
+            pointer-events: none;
+        }
+
+        /* Komponen Liquid Glass iOS */
+        .liquid-glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(26px) saturate(185%);
+            -webkit-backdrop-filter: blur(26px) saturate(185%);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .liquid-glass::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -20%;
+            right: -20%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--glass-highlight), transparent);
+            pointer-events: none;
+        }
+
+        .liquid-card {
+            background: var(--glass-card-bg);
+            backdrop-filter: blur(20px) saturate(165%);
+            -webkit-backdrop-filter: blur(20px) saturate(165%);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+            transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+        }
+
+        .liquid-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(125, 211, 252, 0.45);
+            box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.55), inset 0 1px 1px rgba(255, 255, 255, 0.28);
+        }
+
+        .liquid-btn {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.05) 100%);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .liquid-btn:hover {
+            transform: translateY(-1.5px) scale(1.01);
+            border-color: rgba(255, 255, 255, 0.42);
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.09) 100%);
+        }
+
+        .liquid-btn:active {
+            transform: scale(0.97);
+        }
+
+        html.light-theme .liquid-btn {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.85) 0%, rgba(241, 245, 249, 0.65) 100%);
+            border-color: rgba(148, 163, 184, 0.4);
+            color: #0f172a;
+            box-shadow: 0 6px 16px -4px rgba(15, 23, 42, 0.12), inset 0 1px 0 #ffffff;
+        }
+
+        /* Transisi Teks Sad Quote yang Lambat & Halus */
+        .sad-quote-text {
+            transition: opacity 1.6s ease-in-out, transform 1.6s ease-in-out, filter 1.6s ease-in-out;
+        }
+
+        .sad-hidden {
+            opacity: 0;
+            transform: translateY(14px) scale(0.98);
+            filter: blur(6px);
+        }
+
+        .sad-visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            filter: blur(0);
+        }
+
+        /* Custom Scrollbar elegan */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.2);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(148, 163, 184, 0.35);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(148, 163, 184, 0.6);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-sky-500/30 selection:text-sky-200">
+
+    <!-- Lapisan Background Utama dari file lokal pp.jpg -->
+    <div id="bg-wallpaper">
+        <img id="bg-wallpaper-img" src="pp.jpg" alt="Background Utama" onerror="this.style.display='none'">
+    </div>
+    <div id="theme-overlay"></div>
+    <div id="night-stars"></div>
+    <div id="sunny-glow"></div>
+
+    <!-- Canvas Cuaca Hujan & Petir -->
+    <canvas id="weather-canvas"></canvas>
+
+    <!-- Elemen Audio Lokal (Tidak bisa dihentikan saat aktif) -->
+    <audio id="bg-music" preload="auto" loop playsinline></audio>
+
+    <!-- ===================================================================== -->
+    <!-- PANEL KONTROL ATAS (MUSIK 15 LAGU + MODE GELAP/TERANG + CUACA)        -->
+    <!-- Muncul mulai Tahap Kata-Kata Sad & Halaman Jawaban, Bisa Dibuka/Tutup -->
+    <!-- ===================================================================== -->
+    <div id="top-control-wrapper" class="fixed top-3 left-1/2 -translate-x-1/2 z-50 w-[94%] max-w-2xl hidden">
+        <!-- Tombol Toggle Buka/Tutup Panel -->
+        <div class="flex justify-center">
+            <button id="toggle-panel-btn" type="button"
+                class="liquid-glass px-4 py-2 rounded-full flex items-center gap-2.5 text-xs sm:text-sm font-medium tracking-wide cursor-pointer hover:border-sky-400/50 transition-all shadow-lg">
+                <span class="relative flex h-2.5 w-2.5">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                </span>
+                <span id="current-song-badge" class="truncate max-w-[160px] sm:max-w-[240px]">Memutar: lagu.mp3</span>
+                <span class="opacity-40">|</span>
+                <i id="panel-chevron" class="fa-solid fa-chevron-down text-xs transition-transform duration-300"></i>
+                <span class="text-[11px] opacity-80">Kontrol</span>
+            </button>
+        </div>
+
+        <!-- Isi Panel Kontrol yang Dapat Dibuka & Ditutup -->
+        <div id="top-control-drawer" class="hidden mt-2.5 liquid-glass rounded-3xl p-4 sm:p-5 transition-all duration-300">
+            <div class="flex items-center justify-between border-b border-white/10 pb-2.5 mb-3.5">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-sliders text-sky-400 text-sm"></i>
+                    <h3 class="text-xs sm:text-sm font-semibold uppercase tracking-wider">Pusat Suasana & Audio</h3>
+                </div>
+                <button id="close-panel-btn" type="button" class="text-xs px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 transition cursor-pointer">
+                    <i class="fa-solid fa-xmark mr-1"></i>Tutup
+                </button>
+            </div>
+
+            <!-- Grid Mode Tampilan & Cuaca -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+                <!-- Mode Gelap & Terang -->
+                <div class="rounded-2xl bg-black/20 dark:bg-black/25 p-3 border border-white/10">
+                    <p class="text-[11px] uppercase tracking-wider opacity-70 mb-2 font-semibold">
+                        <i class="fa-solid fa-circle-half-stroke mr-1.5 text-indigo-400"></i>Mode Tampilan
+                    </p>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button id="btn-mode-dark" type="button"
+                            class="liquid-btn py-2 px-3 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 ring-2 ring-sky-400 cursor-pointer">
+                            <i class="fa-solid fa-moon text-indigo-300"></i> Mode Gelap
+                        </button>
+                        <button id="btn-mode-light" type="button"
+                            class="liquid-btn py-2 px-3 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer">
+                            <i class="fa-solid fa-sun text-amber-400"></i> Mode Terang
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Cuaca Hujan & Cerah -->
+                <div class="rounded-2xl bg-black/20 dark:bg-black/25 p-3 border border-white/10">
+                    <p class="text-[11px] uppercase tracking-wider opacity-70 mb-2 font-semibold">
+                        <i class="fa-solid fa-cloud-bolt mr-1.5 text-sky-400"></i>Efek Cuaca
+                    </p>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button id="btn-weather-rain" type="button"
+                            class="liquid-btn py-2 px-3 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer">
+                            <i class="fa-solid fa-cloud-showers-heavy text-sky-400"></i> Hujan Petir
+                        </button>
+                        <button id="btn-weather-clear" type="button"
+                            class="liquid-btn py-2 px-3 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 ring-2 ring-amber-400 cursor-pointer">
+                            <i class="fa-solid fa-sun-plant-wilt text-amber-300"></i> Cuaca Cerah
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pemilih 15 Lagu Lokal (lagu.mp3 - lagu15.mp3) -->
+            <div class="rounded-2xl bg-black/20 dark:bg-black/25 p-3 border border-white/10">
+                <div class="flex items-center justify-between mb-2">
+                    <p class="text-[11px] uppercase tracking-wider opacity-75 font-semibold">
+                        <i class="fa-solid fa-music mr-1.5 text-pink-400"></i>Pilih 15 Lagu Lokal (Non-Stop Loop)
+                    </p>
+                    <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+                        Aktif Terus
+                    </span>
+                </div>
+                <div id="song-grid" class="grid grid-cols-3 sm:grid-cols-5 gap-1.5 max-h-36 overflow-y-auto pr-1">
+                    <!-- Diisi otomatis oleh JavaScript untuk 15 lagu lokal -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- TAHAP 1: MENU UTAMA (LANDING SCREEN)                                  -->
+    <!-- ===================================================================== -->
+    <main id="stage-landing" class="min-h-screen w-full flex items-center justify-center p-4 sm:p-6 relative z-10">
+        <div class="liquid-glass w-full max-w-xl rounded-[32px] p-6 sm:p-10 text-center animate-fade-in-up">
+            <!-- Badge iOS Status -->
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-[11px] sm:text-xs font-medium text-sky-300 mb-5">
+                <i class="fa-solid fa-shield-halved"></i>
+                <span>Arsip Eksklusif SAS Kelas 8 • Liquid Glass Edition</span>
+            </div>
+
+            <!-- Judul Utama Sesuai Permintaan -->
+            <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight leading-snug bg-gradient-to-br from-white via-sky-100 to-indigo-300 bg-clip-text text-transparent mb-3">
+                di buat oleh haykal putra ramadhan dan timnya
+            </h1>
+
+            <p class="text-xs sm:text-sm text-slate-300/90 mb-6 leading-relaxed">
+                Rangkuman lengkap Kisi-Kisi IPS & Informatika Kelas 8 yang disusun khusus untuk lingkaran kepercayaan Haykal.
+            </p>
+
+            <!-- Daftar Teman yang Dipercayai Haykal -->
+            <div class="rounded-2xl bg-black/25 border border-white/10 p-4 sm:p-5 mb-7">
+                <p class="text-[11px] uppercase tracking-widest text-sky-300/90 font-semibold mb-3">
+                    <i class="fa-solid fa-user-check mr-1.5"></i>Daftar Teman yang Haykal Percayai
+                </p>
+                <div class="flex flex-wrap items-center justify-center gap-2">
+                    <span class="px-3 py-1 rounded-full text-xs font-medium bg-white/10 border border-white/15 text-white shadow-sm">Adi</span>
+                    <span class="px-3 py-1 rounded-full text-xs font-medium bg-white/10 border border-white/15 text-white shadow-sm">Arip</span>
+                    <span class="px-3 py-1 rounded-full text-xs font-medium bg-white/10 border border-white/15 text-white shadow-sm">Angel</span>
+                    <span class="px-3 py-1 rounded-full text-xs font-medium bg-white/10 border border-white/15 text-white shadow-sm">Jeremi</span>
+                    <span class="px-3 py-1 rounded-full text-xs font-medium bg-white/10 border border-white/15 text-white shadow-sm">Firjani</span>
+                    <span class="px-3 py-1 rounded-full text-xs font-medium bg-white/10 border border-white/15 text-white shadow-sm">Azzam</span>
+                    <span class="px-3 py-1 rounded-full text-xs font-medium bg-white/10 border border-white/15 text-white shadow-sm">Daffa</span>
+                    <span class="px-3 py-1 rounded-full text-xs font-medium bg-white/10 border border-white/15 text-white shadow-sm">Ragil</span>
+                    <span class="px-3 py-1 rounded-full text-xs font-medium bg-white/10 border border-white/15 text-white shadow-sm">Mirza</span>
+                    <span class="px-3 py-1 rounded-full text-xs font-medium bg-white/10 border border-white/15 text-white shadow-sm">Rivan</span>
+                </div>
+            </div>
+
+            <!-- Tombol Utama: Buka Jawaban -->
+            <div id="unlock-trigger-area">
+                <button id="btn-open-password" type="button"
+                    class="w-full sm:w-auto px-8 py-3.5 rounded-2xl font-bold text-sm sm:text-base text-white bg-gradient-to-r from-sky-500 via-indigo-500 to-purple-600 hover:from-sky-400 hover:to-purple-500 shadow-xl shadow-indigo-500/30 border border-white/25 transition-all duration-300 transform hover:-translate-y-0.5 active:scale-95 cursor-pointer animate-pulse-glow">
+                    <i class="fa-solid fa-lock-open mr-2"></i>buka jawaban
+                </button>
+            </div>
+
+            <!-- Form Input Password (Tersembunyi sampai tombol "buka jawaban" diklik) -->
+            <form id="password-form" class="hidden mt-5 text-left transition-all duration-300">
+                <label for="secret-password-input" class="block text-xs font-semibold text-sky-200 mb-2 ml-1">
+                    Masukkan Kata Sandi Akses:
+                </label>
+                <div class="flex flex-col sm:flex-row gap-2.5">
+                    <div class="relative flex-1">
+                        <input id="secret-password-input" type="password" autocomplete="off"
+                            placeholder="Ketik kata sandi rahasia..."
+                            class="w-full px-4 py-3 rounded-2xl bg-black/40 border border-white/20 text-white placeholder-slate-400 text-sm focus:outline-none focus:border-sky-400 focus:ring-2 focus:ring-sky-400/30 transition">
+                        <button id="toggle-pass-visibility" type="button"
+                            class="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white text-sm cursor-pointer">
+                            <i class="fa-regular fa-eye"></i>
+                        </button>
+                    </div>
+                    <button type="submit"
+                        class="px-6 py-3 rounded-2xl font-bold text-sm text-white bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 border border-white/25 shadow-lg transition cursor-pointer">
+                        Masuk <i class="fa-solid fa-arrow-right ml-1.5"></i>
+                    </button>
+                </div>
+
+                <!-- Pesan Kesalahan Password -->
+                <div id="password-error-box" class="hidden mt-3.5 p-3.5 rounded-2xl bg-rose-500/20 border border-rose-400/40 text-rose-200 text-xs sm:text-sm font-semibold text-center shadow-lg">
+                    <i class="fa-solid fa-triangle-exclamation mr-1.5 text-rose-400"></i>
+                    <span>Yaaaa kasihan gk tau paswordnya pasti kepengen lihat jawabannya</span>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- TAHAP 2: FULLSCREEN VIDEO INTRO & LOADING 30 DETIK (intro.mp4)        -->
+    <!-- 0-13 detik: layar kosong murni video berulang & bersuara               -->
+    <!-- 13-30 detik: muncul "memuat web" + tombol Skip                       -->
+    <!-- ===================================================================== -->
+    <section id="stage-intro" class="fixed inset-0 z-50 bg-black hidden flex items-center justify-center overflow-hidden">
+        <!-- Fallback Visual jika file lokal intro.mp4 belum ada di folder saat preview -->
+        <div id="intro-video-fallback" class="absolute inset-0 bg-gradient-to-br from-slate-950 via-indigo-950 to-black flex items-center justify-center">
+            <div class="w-72 h-72 rounded-full bg-indigo-500/15 blur-3xl animate-pulse"></div>
+        </div>
+
+        <!-- Video Lokal intro.mp4 (looping & bersuara) -->
+        <video id="intro-video" class="relative z-10 w-full h-full object-cover" src="intro.mp4" loop playsinline preload="auto"></video>
+
+        <!-- HUD yang BARU MUNCUL setelah 13 detik berjalan -->
+        <div id="intro-after-13s" class="hidden fixed inset-x-0 bottom-8 sm:bottom-12 z-20 flex flex-col items-center justify-center px-4 animate-fade-in-up">
+            <div class="liquid-glass px-6 py-4 rounded-3xl flex flex-col sm:flex-row items-center gap-4 max-w-md w-full justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-full border-2 border-sky-400 border-t-transparent animate-spin"></div>
+                    <div>
+                        <p class="text-sm sm:text-base font-bold tracking-wide text-white">memuat web</p>
+                        <p id="intro-timer-text" class="text-[11px] text-sky-300">Menyiapkan ruang jawaban... (17d)</p>
+                    </div>
+                </div>
+
+                <button id="btn-skip-intro" type="button"
+                    class="liquid-btn px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold text-white hover:bg-white/25 cursor-pointer flex items-center gap-1.5">
+                    <span>Skip</span>
+                    <i class="fa-solid fa-forward"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAHAP 3: LAYAR KATA-KATA SAD (EMOTIONAL QUOTE SEQUENCE)               -->
+    <!-- ===================================================================== -->
+    <section id="stage-sad" class="min-h-screen w-full hidden flex-col items-center justify-center p-6 relative z-20">
+        <div class="liquid-glass w-full max-w-2xl rounded-[32px] p-8 sm:p-12 text-center my-auto">
+            <div class="mb-6 text-sky-300/70 text-2xl">
+                <i class="fa-solid fa-quote-left"></i>
+            </div>
+
+            <!-- Kontainer Teks Kata-Kata Sad dengan Transisi Lambat -->
+            <div class="min-h-[140px] sm:min-h-[160px] flex items-center justify-center px-2">
+                <p id="sad-quote-display" class="sad-quote-text sad-visible font-serif italic text-xl sm:text-2xl md:text-3xl leading-relaxed tracking-wide">
+                    "Terkadang yang paling menyakitkan bukanlah perpisahan, melainkan kenangan yang tetap tinggal saat semuanya sudah berubah."
+                </p>
+            </div>
+
+            <!-- Indikator Urutan Kata-Kata -->
+            <div id="sad-dots" class="flex items-center justify-center gap-2 mt-6 mb-8"></div>
+
+            <!-- Tombol Skip di Bawah Kata-Kata Sad -->
+            <div class="flex justify-center">
+                <button id="btn-skip-sad" type="button"
+                    class="liquid-btn px-7 py-3 rounded-2xl text-xs sm:text-sm font-semibold tracking-wide flex items-center gap-2 cursor-pointer">
+                    <span>Skip ke Jawaban</span>
+                    <i class="fa-solid fa-angles-right text-sky-400"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAHAP 4: HALAMAN UTAMA JAWABAN (CINEMATIC ENTRANCE + LIQUID GLASS)    -->
+    <!-- ===================================================================== -->
+    <section id="stage-answers" class="min-h-screen w-full hidden pt-20 pb-16 px-4 sm:px-6 lg:px-8 relative z-20">
+        <div class="max-w-6xl mx-auto">
+            <!-- Header Cinematic -->
+            <header class="liquid-glass rounded-[30px] p-6 sm:p-8 mb-6">
+                <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-300 text-xs font-semibold mb-3">
+                            <i class="fa-solid fa-sparkles"></i>
+                            <span>Akses Terverifikasi • Tim Haykal Putra Ramadhan</span>
+                        </div>
+                        <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight">
+                            Kisi-Kisi & Jawaban Lengkap SAS Kelas 8
+                        </h1>
+                        <p class="text-xs sm:text-sm opacity-80 mt-1.5">
+                            Rangkuman terstruktur 18 Materi IPS Kelas 8 dan 50 Indikator Informatika Kelas 8.
+                        </p>
+                    </div>
+
+                    <!-- Kolom Pencarian Cepat -->
+                    <div class="w-full lg:w-80">
+                        <div class="relative">
+                            <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 opacity-60 text-sm"></i>
+                            <input id="search-input" type="text" placeholder="Cari nomor, materi, atau kata kunci..."
+                                class="w-full pl-11 pr-4 py-3 rounded-2xl bg-black/25 dark:bg-black/35 border border-white/15 text-sm focus:outline-none focus:border-sky-400 transition">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab Navigasi Mata Pelajaran -->
+                <div class="flex flex-wrap items-center gap-2.5 mt-6 pt-5 border-t border-white/10">
+                    <button id="tab-all" type="button" onclick="switchSubjectTab('all')"
+                        class="subject-tab liquid-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold ring-2 ring-sky-400 cursor-pointer">
+                        <i class="fa-solid fa-layer-group mr-1.5 text-sky-400"></i>Semua (68 Poin)
+                    </button>
+                    <button id="tab-ips" type="button" onclick="switchSubjectTab('ips')"
+                        class="subject-tab liquid-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold cursor-pointer">
+                        <i class="fa-solid fa-earth-asia mr-1.5 text-emerald-400"></i>IPS Kelas 8 (18 Poin)
+                    </button>
+                    <button id="tab-inf" type="button" onclick="switchSubjectTab('inf')"
+                        class="subject-tab liquid-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold cursor-pointer">
+                        <i class="fa-solid fa-microchip mr-1.5 text-indigo-400"></i>Informatika Kelas 8 (50 Poin)
+                    </button>
+                </div>
+            </header>
+
+            <!-- Bagian 1: Kisi-Kisi IPS Kelas 8 (18 Materi) -->
+            <div id="section-ips" class="mb-10">
+                <div class="flex items-center justify-between mb-4 px-1">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-9 h-9 rounded-2xl bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center text-emerald-300">
+                            <i class="fa-solid fa-globe"></i>
+                        </span>
+                        <div>
+                            <h2 class="text-lg sm:text-xl font-bold">Kisi-Kisi Sumatif Akhir Semester (SAS) — IPS Kelas 8</h2>
+                            <p class="text-xs opacity-75">18 Pokok Bahasan Utama & Ringkasan Jawaban</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="ips-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Diisi otomatis oleh JavaScript -->
+                </div>
+            </div>
+
+            <!-- Bagian 2: Kisi-Kisi Informatika Kelas 8 (50 Poin) -->
+            <div id="section-inf">
+                <div class="flex items-center justify-between mb-4 px-1">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-9 h-9 rounded-2xl bg-indigo-500/20 border border-indigo-400/30 flex items-center justify-center text-indigo-300">
+                            <i class="fa-solid fa-laptop-code"></i>
+                        </span>
+                        <div>
+                            <h2 class="text-lg sm:text-xl font-bold">Kisi-Kisi Informatika Kelas 8</h2>
+                            <p class="text-xs opacity-75">50 Indikator Soal & Jawaban Lengkap</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="inf-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Diisi otomatis oleh JavaScript -->
+                </div>
+            </div>
+
+            <!-- Pesan jika pencarian kosong -->
+            <div id="empty-search-state" class="hidden liquid-glass rounded-3xl p-10 text-center my-8">
+                <i class="fa-solid fa-magnifying-glass-minus text-3xl text-sky-400 mb-3"></i>
+                <h3 class="text-base sm:text-lg font-bold">Materi tidak ditemukan</h3>
+                <p class="text-xs sm:text-sm opacity-75 mt-1">Coba gunakan kata kunci lain seperti "Alu", "Biner", "ASEAN", atau "Mobilitas".</p>
+            </div>
+
+            <!-- Footer Kredit -->
+            <footer class="mt-12 text-center text-xs opacity-75 pb-6">
+                <p>Dibuat oleh <strong class="font-semibold">Haykal Putra Ramadhan</strong> dan Timnya (Adi, Arip, Angel, Jeremi, Firjani, Azzam, Daffa, Ragil, Mirza, Rivan).</p>
+            </footer>
+        </div>
+    </section>
+
+    <script>
+        /* =========================================================================
+           1. DATA LENGKAP KISI-KISI IPS KELAS 8 (18 POIN) & INFORMATIKA (50 POIN)
+           ========================================================================= */
+        const ipsData = [
+            {
+                no: 1,
+                title: "Keragaman Alam Indonesia",
+                answer: "Indonesia terletak pada posisi strategis (6°LU–11°LS dan 95°BT–141°BT) serta diapit dua benua (Asia & Australia) dan dua samudra (Hindia & Pasifik). Memiliki iklim tropis dan iklim muson (muson barat hujan, muson timur kemarau). Flora dan fauna terbagi oleh garis Wallace & Weber menjadi tiga zona: Asiatis (Barat), Peralihan (Tengah), dan Australis (Timur), dengan bentuk muka bumi berupa pegunungan, dataran tinggi, dataran rendah, dan kepulauan."
+            },
+            {
+                no: 2,
+                title: "Proses Pembentukan Muka Bumi",
+                answer: "Bentuk muka bumi dipengaruhi oleh dua tenaga utama: (1) Tenaga Endogen dari dalam bumi yang bersifat membangun, meliputi Tektonisme (pergeseran lempeng/lipatan/patahan), Vulkanisme (aktivitas magma/gunung api), dan Seisme (gempa bumi). (2) Tenaga Eksogen dari luar bumi yang bersifat merombak, meliputi Pelapukan (fisik, kimia, biologis), Erosi (pengikisan oleh air, angin, gelombang), dan Sedimentasi (pengendapan material)."
+            },
+            {
+                no: 3,
+                title: "Sumber Daya Manusia (SDM)",
+                answer: "SDM adalah potensi kemampuan berpikir, keterampilan, dan tenaga yang dimiliki penduduk. Kualitas SDM diukur melalui Indeks Pembangunan Manusia (IPM) yang mencakup tiga dimensi: kesehatan (umur panjang & hidup sehat), pendidikan (rata-rata lama sekolah), dan standar hidup layak (pendapatan per kapita). Peningkatan kualitas SDM menjadi kunci memanfaatkan Bonus Demografi."
+            },
+            {
+                no: 4,
+                title: "Lembaga Sosial",
+                answer: "Lembaga sosial adalah keseluruhan sistem norma dan tata kelakuan yang terbentuk untuk memenuhi kebutuhan pokok manusia. Fungsinya memberi pedoman bertingkah laku, menjaga keutuhan masyarakat, dan melakukan pengendalian sosial. Jenis utamanya meliputi: Lembaga Keluarga, Lembaga Agama, Lembaga Ekonomi, Lembaga Pendidikan, dan Lembaga Politik."
+            },
+            {
+                no: 5,
+                title: "Kondisi Geografis Asia Tenggara",
+                answer: "Secara astronomis Asia Tenggara berada di 28°LU–11°LS dan 93°BT–141°BT. Wilayahnya terbagi menjadi dua bagian geografis: daratan utama (Myanmar, Thailand, Laos, Kamboja, Vietnam) dan kepulauan (Indonesia, Malaysia, Singapura, Filipina, Brunei Darussalam, Timor Leste). Sebagian besar beriklim tropis dan dilalui jalur pertemuan lempeng tektonik."
+            },
+            {
+                no: 6,
+                title: "Pembagian Waktu Indonesia",
+                answer: "Karena membentang sepanjang 46° garis bujur, Indonesia dibagi menjadi 3 zona waktu (selisih 1 jam tiap 15° bujur): (1) WIB (GMT+7): Sumatra, Jawa, Kalimantan Barat, Kalimantan Tengah. (2) WITA (GMT+8): Bali, NTB, NTT, Kalimantan Selatan, Kalimantan Timur, Kalimantan Utara, seluruh Sulawesi. (3) WIT (GMT+9): Kepulauan Maluku dan seluruh Pulau Papua."
+            },
+            {
+                no: 7,
+                title: "Sejarah Perdagangan Nusantara",
+                answer: "Nusantara berada di jalur perdagangan maritim internasional (Jalur Sutra Laut) yang menghubungkan India dan Tiongkok. Komoditas unggulan Nusantara adalah rempah-rempah (lada, pala, cengkeh, kayu manis). Kerajaan maritim seperti Sriwijaya (Selat Malaka) dan Majapahit menjadi pusat bandar pelabuhan dan penguasa jalur niaga."
+            },
+            {
+                no: 8,
+                title: "Pengaruh Budaya Asing terhadap Indonesia",
+                answer: "Interaksi perdagangan internasional membawa pengaruh budaya India (Hindu-Buddha), Tiongkok, Arab/Persia (Islam), dan Eropa. Proses pertemuan budaya tersebut menghasilkan Akulturasi (perpaduan dua budaya tanpa menghilangkan ciri asli, seperti Masjid Menara Kudus) dan Asimilasi (peleburan budaya membentuk budaya baru)."
+            },
+            {
+                no: 9,
+                title: "Kondisi Negara-Negara Asia Tenggara",
+                answer: "Kawasan Asia Tenggara terdiri dari 11 negara: Indonesia (negara kepulauan terbesar), Malaysia (dipisahkan Laut Cina Selatan), Singapura (negara kota maju pusat jasa/perdagangan), Thailand (satu-satunya yang tidak pernah dijajah Eropa, lumbung padi ASEAN), Filipina (kepulauan rawan topan), Brunei Darussalam (kaya minyak bumi), Vietnam, Laos (satu-satunya negara landlocked/tanpa laut), Myanmar, Kamboja, dan Timor Leste."
+            },
+            {
+                no: 10,
+                title: "Sumber Daya Alam (SDA)",
+                answer: "SDA adalah segala sesuatu dari alam yang dimanfaatkan untuk memenuhi kebutuhan manusia. Berdasarkan kelestariannya dibagi menjadi SDA dapat diperbarui (hutan, air, tanah, hasil pertanian/perikanan) dan SDA tidak dapat diperbarui (minyak bumi, gas alam, batu bara, emas, nikel). Pemanfaatannya wajib menerapkan prinsip pembangunan berkelanjutan dan konservasi."
+            },
+            {
+                no: 11,
+                title: "Kondisi Geografis dan Kegiatan Ekonomi",
+                answer: "Kondisi geografis memengaruhi mata pencaharian dan kegiatan ekonomi (produksi, distribusi, konsumsi): daerah pantai berkembang menjadi perikanan, pariwisata bahari, dan pelabuhan; dataran rendah menjadi pusat pertanian pangan, industri, dan perdagangan; dataran tinggi cocok untuk perkebunan teh, sayuran, dan agrowisata."
+            },
+            {
+                no: 12,
+                title: "Kependudukan",
+                answer: "Dinamika penduduk dipengaruhi oleh tiga faktor utama: Natalitas (kelahiran), Mortalitas (kematian), dan Migrasi (perpindahan penduduk seperti urbanisasi dan transmigrasi). Struktur penduduk digambarkan melalui Piramida Penduduk (Ekspansif/muda, Stasioner/dewasa, Konstruktif/tua). Persebaran penduduk Indonesia masih terpusat di Pulau Jawa."
+            },
+            {
+                no: 13,
+                title: "Mobilitas Sosial",
+                answer: "Mobilitas sosial adalah perpindahan status atau kedudukan sosial seseorang/kelompok dalam lapisan masyarakat. Bentuknya: Mobilitas Vertikal Naik (social climbing), Vertikal Turun (social sinking), dan Horizontal (sederajat). Faktor pendorongnya antara lain pendidikan, kondisi ekonomi, dan struktural; penghambatnya meliputi kemiskinan dan diskriminasi."
+            },
+            {
+                no: 14,
+                title: "Diskriminasi Sosial",
+                answer: "Diskriminasi sosial adalah perlakuan tidak adil atau membeda-bedakan individu/kelompok berdasarkan suku, ras, agama, gender, atau status sosial. Diskriminasi berawal dari stereotip dan prasangka negatif, berdampak memicu konflik sosial serta menghambat persatuan. Pencegahannya dilakukan melalui pendidikan multikultural, toleransi, dan penegakan hukum yang adil."
+            },
+            {
+                no: 15,
+                title: "Cuaca dan Iklim",
+                answer: "Cuaca adalah keadaan udara pada waktu singkat dan wilayah sempit, sedangkan iklim adalah rata-rata keadaan cuaca dalam waktu lama (minimal 30 tahun) dan wilayah luas. Unsur cuaca/iklim meliputi suhu udara, tekanan udara, angin, kelembapan udara, awan, dan curah hujan. Perubahan iklim global berdampak pada gagal panen, kenaikan permukaan air laut, dan cuaca ekstrem."
+            },
+            {
+                no: 16,
+                title: "Peran Lembaga Keluarga",
+                answer: "Keluarga merupakan unit sosial terkecil yang memiliki peran fundamental melalui fungsi-fungsinya: Fungsi Afeksi (kasih sayang), Fungsi Sosialisasi (menanamkan nilai & norma sejak dini), Fungsi Reproduksi (melanjutkan keturunan), Fungsi Proteksi (perlindungan fisik & psikis), Fungsi Ekonomi (memenuhi nafkah), dan Fungsi Pengawasan Sosial."
+            },
+            {
+                no: 17,
+                title: "Pengaruh Hindu-Buddha dan Islam di Indonesia",
+                answer: "Pengaruh Hindu-Buddha tampak pada sistem pemerintahan kerajaan (konsep dewa-raja), seni bangunan candi (Borobudur, Prambanan), aksara Pallawa, dan bahasa Sanskerta. Pengaruh Islam mengubah gelar raja menjadi Sultan, seni bangunan masjid beratap tumpang, kaligrafi, aksara Arab-Melayu (Jawi/Pegon), serta tradisi perayaan hari besar Islam."
+            },
+            {
+                no: 18,
+                title: "Kerajaan Islam di Indonesia",
+                answer: "Kerajaan Islam bercorak maritim maupun agraris yang berkembang di Nusantara antara lain: Samudera Pasai (kerajaan Islam pertama di Sumatra), Kesultanan Aceh Darussalam, Kesultanan Demak (kerajaan Islam pertama di Jawa), Kesultanan Mataram Islam, Kesultanan Banten, Kesultanan Gowa-Tallo (Makassar), serta Kesultanan Ternate dan Tidore di Maluku."
+            }
+        ];
+
+        const infData = [
+            { no: 1, sub: "Sistem Komputer", kisi: "Siswa dapat menjelaskan pengertian dan fungsi sistem komputer.", answer: "Sistem komputer adalah kumpulan perangkat yang saling terhubung (Hardware, Software, dan Brainware) untuk menerima input, mengolah data menjadi informasi yang bermanfaat, dan menyimpannya." },
+            { no: 2, sub: "Perangkat Keras", kisi: "Siswa dapat mengidentifikasi pengertian hardware.", answer: "Hardware (perangkat keras) adalah komponen fisik komputer yang dapat dilihat, disentuh, dan dipindahkan secara nyata, seperti monitor, keyboard, CPU, dan mouse." },
+            { no: 3, sub: "Perangkat Input", kisi: "Siswa dapat mengidentifikasi fungsi keyboard sebagai perangkat input.", answer: "Keyboard berfungsi sebagai perangkat masukan (input) untuk mengetikkan huruf, angka, simbol, serta memberikan perintah pintasan (shortcut) ke dalam sistem komputer." },
+            { no: 4, sub: "Perangkat Output", kisi: "Siswa dapat menentukan fungsi monitor sebagai perangkat output.", answer: "Monitor berfungsi sebagai perangkat keluaran (output) untuk menampilkan hasil pemrosesan data dan antarmuka sistem komputer secara visual dalam bentuk teks, gambar, maupun video." },
+            { no: 5, sub: "Perangkat Input", kisi: "Siswa dapat menentukan contoh perangkat input komputer.", answer: "Contoh perangkat input meliputi: Keyboard, Mouse, Touchpad, Scanner (pemindai), Mikrofon, Webcam, Joystick, dan Barcode Reader." },
+            { no: 6, sub: "Sistem Operasi", kisi: "Siswa dapat mengidentifikasi pengertian sistem operasi.", answer: "Sistem Operasi (Operating System / OS) adalah perangkat lunak sistem utama yang mengelola seluruh sumber daya perangkat keras serta menjadi jembatan agar aplikasi dapat berjalan (contoh: Windows, Linux, macOS, Android)." },
+            { no: 7, sub: "Brainware", kisi: "Siswa dapat menjelaskan pengertian brainware.", answer: "Brainware adalah manusia/pengguna yang mengoperasikan, mengendalikan, memprogram, dan mengelola sistem komputer agar dapat bekerja sesuai tujuan." },
+            { no: 8, sub: "Perangkat Output", kisi: "Siswa dapat mengidentifikasi contoh perangkat output.", answer: "Contoh perangkat output meliputi: Monitor, Printer, Speaker, Headphone, Proyektor LCD, dan Plotter." },
+            { no: 9, sub: "Perangkat Output", kisi: "Siswa dapat menentukan fungsi printer berdasarkan gambar dan situasi.", answer: "Printer berfungsi mencetak data digital (dokumen teks, foto, grafik) dari komputer ke media fisik seperti kertas sehingga menghasilkan salinan cetak (hardcopy)." },
+            { no: 10, sub: "Mekanisme Kerja Komputer", kisi: "Siswa dapat mengidentifikasi tahapan input dalam sistem komputer.", answer: "Tahapan input terjadi saat pengguna memasukkan data mentah atau perintah menggunakan alat input (seperti mengetik atau mengklik), lalu sinyal dikirim ke memori utama untuk diproses CPU." },
+            { no: 11, sub: "Media Penyimpanan", kisi: "Siswa dapat menjelaskan fungsi SSD sebagai media penyimpanan.", answer: "SSD (Solid State Drive) berfungsi menyimpan data, sistem operasi, dan aplikasi secara permanen dengan kecepatan baca/tulis sangat tinggi menggunakan chip memori flash tanpa piringan bergerak." },
+            { no: 12, sub: "CPU dan ALU", kisi: "Siswa dapat menentukan fungsi ALU dalam proses pengolahan data.", answer: "ALU (Arithmetic Logic Unit) adalah bagian di dalam CPU yang bertugas melakukan seluruh operasi perhitungan aritmatika (tambah, kurang, kali, bagi) dan operasi perbandingan logika (AND, OR, NOT, lebih besar/kecil)." },
+            { no: 13, sub: "Sistem Operasi", kisi: "Siswa dapat menjelaskan peran sistem operasi dalam mengendalikan komputer.", answer: "Sistem operasi mengendalikan komputer dengan mengatur penjadwalan proses CPU, alokasi memori RAM, manajemen berkas (file), serta mengatur komunikasi antarperangkat input dan output." },
+            { no: 14, sub: "Memori Komputer", kisi: "Siswa dapat menjelaskan fungsi RAM dalam sistem komputer.", answer: "RAM (Random Access Memory) berfungsi sebagai memori kerja sementara untuk menyimpan data dan instruksi program yang sedang aktif dijalankan agar dapat diakses cepat oleh CPU." },
+            { no: 15, sub: "Mekanisme Kerja Komputer", kisi: "Siswa dapat menentukan urutan input, process, dan output.", answer: "Urutan kerja komputer yang benar adalah: Input (masukan data) → Process (pengolahan oleh CPU & Memori) → Output (keluaran informasi), serta didukung Storage (penyimpanan)." },
+            { no: 16, sub: "Perangkat Output", kisi: "Siswa dapat menganalisis akibat kerusakan perangkat output.", answer: "Jika perangkat output rusak (misalnya monitor mati atau speaker rusak), komputer tetap dapat memproses data di dalam CPU, namun pengguna tidak dapat melihat, mendengar, atau mencetak hasil olahannya." },
+            { no: 17, sub: "Memori Komputer", kisi: "Siswa dapat membedakan karakteristik RAM dan ROM.", answer: "RAM bersifat volatile (data hilang saat listrik padam), berkapasitas besar, dan dapat dibaca-tulis; sedangkan ROM bersifat non-volatile (data permanen), berisi firmware awal (BIOS/UEFI), dan umumnya hanya dapat dibaca." },
+            { no: 18, sub: "Sistem Operasi", kisi: "Siswa dapat menganalisis peran sistem operasi dalam menjalankan aplikasi.", answer: "Sistem operasi menyediakan antarmuka sistem (API), mengalokasikan ruang RAM dan waktu CPU bagi aplikasi, serta menerjemahkan perintah aplikasi agar dipahami oleh perangkat keras." },
+            { no: 19, sub: "Memori Komputer", kisi: "Siswa dapat menganalisis penyebab hilangnya data sementara akibat listrik mati.", answer: "Data yang belum disimpan hilang saat listrik padam karena data tersebut masih berada di RAM yang bersifat volatile (membutuhkan aliran arus listrik terus-menerus untuk mempertahankan muatan datanya)." },
+            { no: 20, sub: "CPU", kisi: "Siswa dapat menganalisis dampak kerusakan CPU terhadap proses pengolahan data.", answer: "Karena CPU merupakan otak pemrosesan utama, kerusakan CPU menyebabkan seluruh eksekusi instruksi terhenti total dan komputer tidak dapat melakukan booting maupun mengolah data." },
+            { no: 21, sub: "Media Penyimpanan", kisi: "Siswa dapat menentukan media penyimpanan berdasarkan kebutuhan penyimpanan permanen.", answer: "Untuk menyimpan berkas secara permanen (non-volatile) dalam jangka panjang digunakan Hard Disk Drive (HDD), Solid State Drive (SSD), Flashdisk, Kartu SD, atau Optical Disc." },
+            { no: 22, sub: "CPU dan ALU", kisi: "Siswa dapat membedakan fungsi ALU dan Control Unit (CU).", answer: "ALU bertugas menghitung operasi matematika dan logika; sedangkan Control Unit (CU) bertugas mengatur lalu lintas data, mengambil instruksi dari memori, dan mengendalikan urutan eksekusi komponen CPU." },
+            { no: 23, sub: "CPU dan ALU", kisi: "Siswa dapat menentukan komponen yang melakukan operasi aritmatika.", answer: "Komponen di dalam prosesor (CPU) yang khusus melakukan operasi aritmatika adalah ALU (Arithmetic Logic Unit)." },
+            { no: 24, sub: "Mekanisme Kerja Komputer", kisi: "Siswa dapat menganalisis hubungan dan urutan kerja komponen sistem komputer.", answer: "Brainware memberi perintah melalui perangkat Input → data masuk ke RAM → Control Unit mengatur instruksi & ALU mengolahnya di CPU → hasil dikirim ke perangkat Output atau disimpan ke Storage." },
+            { no: 25, sub: "Sistem Komputer", kisi: "Siswa dapat menganalisis gangguan pada sistem komputer berdasarkan kondisi perangkat.", answer: "Analisis gangguan dilakukan dengan memeriksa 3 pilar: gejala fisik/bunyi beep (gangguan Hardware), layar biru/aplikasi macet (gangguan Software/OS), atau kesalahan prosedur pengoperasian (faktor Brainware)." },
+            { no: 26, sub: "Berpikir Komputasional", kisi: "Siswa dapat menjelaskan pengertian berpikir komputasional.", answer: "Berpikir komputasional (Computational Thinking) adalah cara berpikir sistematis, logis, dan terstruktur untuk memecahkan masalah kompleks melalui 4 fondasi: Dekomposisi, Pengenalan Pola, Abstraksi, dan Algoritma." },
+            { no: 27, sub: "Algoritma", kisi: "Siswa dapat mengidentifikasi pengertian algoritma.", answer: "Algoritma adalah urutan langkah-langkah logis, terstruktur, dan terbatas yang disusun secara sistematis untuk menyelesaikan suatu masalah atau mencapai tujuan tertentu." },
+            { no: 28, sub: "Pengenalan Pola", kisi: "Siswa dapat menentukan contoh pengenalan pola dalam kehidupan sehari-hari.", answer: "Contoh pengenalan pola: mengamati jam kemacetan lalu lintas setiap pagi, mengenali pola perubahan musim, atau melihat kesamaan bentuk soal matematika." },
+            { no: 29, sub: "Dekomposisi", kisi: "Siswa dapat menjelaskan konsep dekomposisi.", answer: "Dekomposisi adalah proses memecah masalah atau sistem yang besar dan kompleks menjadi bagian-bagian kecil yang lebih sederhana sehingga lebih mudah dipahami dan dikerjakan." },
+            { no: 30, sub: "Algoritma", kisi: "Siswa dapat mengidentifikasi penerapan algoritma dalam kehidupan sehari-hari.", answer: "Contoh penerapan algoritma: langkah-langkah memasak mi instan sesuai urutan resep, prosedur menyeduh teh, atau rute perjalanan dari rumah menuju sekolah." },
+            { no: 31, sub: "Abstraksi", kisi: "Siswa dapat menjelaskan konsep abstraksi.", answer: "Abstraksi adalah proses menyaring dan berfokus hanya pada informasi yang penting serta relevan dengan solusi, sambil mengabaikan detail kecil yang tidak diperlukan." },
+            { no: 32, sub: "Bilangan Biner", kisi: "Siswa dapat mengidentifikasi angka yang digunakan dalam sistem bilangan biner.", answer: "Sistem bilangan biner (basis 2) hanya menggunakan dua simbol angka, yaitu 0 dan 1 (bit)." },
+            { no: 33, sub: "Bilangan Desimal", kisi: "Siswa dapat menentukan basis sistem bilangan desimal.", answer: "Sistem bilangan desimal memiliki basis 10, yang menggunakan sepuluh digit angka mulai dari 0, 1, 2, 3, 4, 5, 6, 7, 8, hingga 9." },
+            { no: 34, sub: "Bilangan Oktal", kisi: "Siswa dapat mengidentifikasi angka yang digunakan dalam sistem bilangan oktal.", answer: "Sistem bilangan oktal (basis 8) menggunakan delapan simbol angka yaitu 0, 1, 2, 3, 4, 5, 6, dan 7 (tidak mengenal angka 8 dan 9)." },
+            { no: 35, sub: "Pengenalan Pola", kisi: "Siswa dapat menentukan contoh penerapan pengenalan pola.", answer: "Penerapan pengenalan pola misalnya mengelompokkan barang belanjaan berdasarkan jenisnya, memprediksi skor pertandingan dari tren sebelumnya, atau mendeteksi spam email." },
+            { no: 36, sub: "Pengenalan Pola", kisi: "Siswa dapat menentukan bilangan berikutnya berdasarkan pola bilangan.", answer: "Cara menentukan bilangan berikutnya adalah menganalisis hubungan antarangka sebelumnya (misalnya selisih penjumlahan tetap, pengurangan, kelipatan, atau bilangan kuadrat). Contoh: 2, 5, 8, 11 → berikutnya 14 (+3)." },
+            { no: 37, sub: "Algoritma", kisi: "Siswa dapat mengurutkan langkah-langkah kegiatan secara sistematis.", answer: "Langkah kegiatan harus diurutkan secara logis dari kondisi awal (persiapan/input), tahapan proses yang saling bergantung, hingga kondisi akhir (hasil/output) tanpa melompati prasyarat." },
+            { no: 38, sub: "Dekomposisi", kisi: "Siswa dapat menganalisis penerapan dekomposisi dalam pembuatan aplikasi.", answer: "Dalam membuat aplikasi, tim membagi proyek besar menjadi sub-bagian kecil: perancangan tampilan (UI), pembuatan fitur login, pengelolaan database, dan pengujian fitur." },
+            { no: 39, sub: "Hardware", kisi: "Menganalisis kerusakan perangkat keras.", answer: "Kerusakan hardware dianalisis dari tanda fisik/fungsional: kipas power supply mati (gangguan daya), bunyi beep berulang saat dinyalakan (gangguan RAM/VGA), atau harddisk berbunyi klik." },
+            { no: 40, sub: "Software", kisi: "Menganalisis kebutuhan perangkat lunak.", answer: "Kebutuhan perangkat lunak ditentukan berdasarkan tujuan pekerjaan pengguna (misal butuh pengolah angka → Excel/Calc, butuh desain grafis → CorelDraw/Canva) serta kompatibilitasnya dengan spesifikasi OS dan hardware." },
+            { no: 41, sub: "Brainware", kisi: "Menganalisis peran brainware dalam sistem komputer.", answer: "Meskipun hardware canggih dan software lengkap telah terpasang, komputer tidak dapat bekerja sendiri tanpa brainware yang merancang, memberi perintah, dan mengawasi kinerjanya." },
+            { no: 42, sub: "Hardware", kisi: "Menganalisis fungsi perangkat input, proses, dan output.", answer: "Perangkat input menangkap sinyal dari luar menjadi data digital; perangkat proses (CPU) mengolah data tersebut; perangkat output mengubah sinyal digital kembali menjadi bentuk yang dipahami indra manusia." },
+            { no: 43, sub: "Algoritma", kisi: "Menganalisis urutan langkah penyelesaian masalah.", answer: "Urutan langkah algoritma dianalisis efektivitasnya untuk memastikan tidak ada perulangan tanpa batas (infinite loop) dan setiap langkah menghasilkan keluaran yang tepat." },
+            { no: 44, sub: "Pengenalan Pola", kisi: "Menganalisis pola perkalian dalam urutan bilangan.", answer: "Pola perkalian (barisan geometri) dikenali dengan membagi suku sesudah dengan suku sebelumnya untuk menemukan rasio pengali tetap. Contoh: 3, 6, 12, 24 → dikali 2, berikutnya 48." },
+            { no: 45, sub: "Struktur Data", kisi: "Siswa dapat mengidentifikasi penerapan struktur data dalam pengelolaan informasi.", answer: "Struktur data mengatur penyimpanan informasi agar efisien, seperti Daftar/List (daftar belanja), Tabel/Array (daftar nilai siswa), Antrean/Queue (antrean loket FIFO), dan Tumpukan/Stack (tumpukan buku LIFO)." },
+            { no: 46, sub: "Sistem Komputer", kisi: "Menganalisis tahapan input, process, dan output.", answer: "Contoh studi kasus mesin kasir: pemindaian barcode produk (Input) → pencarian harga & penjumlahan total oleh komputer kasir (Process) → tampilan layar harga & cetakan struk (Output)." },
+            { no: 47, sub: "Bilangan Oktal", kisi: "Mampu menyebutkan basis bilangan oktal.", answer: "Bilangan oktal adalah sistem bilangan berbasis 8 (radiks 8) yang hanya terdiri dari 8 digit angka yaitu 0 sampai 7." },
+            { no: 48, sub: "Konversi Bilangan", kisi: "Siswa dapat menganalisis urutan bilangan dalam sistem oktal.", answer: "Karena digit tertinggi oktal adalah 7, maka urutan hitung setelah 7 langsung melompat ke 10 (bukan 8): ..., 5, 6, 7, 10, 11, 12, 13, 14, 15, 16, 17, 20." },
+            { no: 49, sub: "Berpikir Komputasional", kisi: "Siswa dapat menganalisis penerapan berpikir komputasional dalam pengolahan data.", answer: "Dalam mengolah data besar: pecah kategori data (Dekomposisi), temukan tren nilai/frekuensi (Pengenalan Pola), ambil kolom penting saja (Abstraksi), lalu buat rumus perhitungan otomatis (Algoritma)." },
+            { no: 50, sub: "Pengenalan Pola", kisi: "Siswa dapat menganalisis dan menentukan dua bilangan berikutnya berdasarkan pola.", answer: "Untuk menentukan dua suku berikutnya, identifikasi pola tunggal atau pola lompat (ganjil-genap). Contoh: 2, 4, 7, 11, 16 → selisih +2, +3, +4, +5, maka dua bilangan berikutnya adalah 22 (+6) dan 29 (+7)." }
+        ];
+
+        /* =========================================================================
+           2. DATA KATA-KATA SAD (EMOTIONAL QUOTES)
+           ========================================================================= */
+        const sadQuotes = [
+            "“Terkadang yang paling menyakitkan bukanlah perpisahan, melainkan kenangan yang tetap tinggal saat semuanya sudah berubah.”",
+            "“Kita pernah sedekat nadi, sebelum akhirnya waktu mengajarkan cara menjadi dua orang asing yang saling tahu cerita lama.”",
+            "“Ada lelah yang tidak bisa disembuhkan oleh tidur, dan ada rindu yang tidak bisa dijelaskan oleh kata-kata.”",
+            "“Aku belajar tersenyum di depan banyak orang, agar tidak ada yang bertanya kenapa mataku sering terlihat sembab di malam hari.”",
+            "“Semoga suatu hari nanti, semua luka yang kita simpan diam-diam digantikan oleh tenang yang selama ini kita cari.”"
+        ];
+
+        /* =========================================================================
+           3. KONFIGURASI 15 LAGU LOKAL (lagu.mp3 s/d lagu15.mp3)
+           ========================================================================= */
+        const localSongs = Array.from({ length: 15 }, (_, idx) => {
+            const num = idx + 1;
+            const fileName = num === 1 ? "lagu.mp3" : `lagu${num}.mp3`;
+            return {
+                id: num,
+                label: `Lagu ${num}`,
+                file: fileName
+            };
+        });
+
+        /* =========================================================================
+           4. ELEMEN DOM & VARIABEL STATE
+           ========================================================================= */
+        const stageLanding = document.getElementById("stage-landing");
+        const stageIntro = document.getElementById("stage-intro");
+        const stageSad = document.getElementById("stage-sad");
+        const stageAnswers = document.getElementById("stage-answers");
+
+        const btnOpenPassword = document.getElementById("btn-open-password");
+        const passwordForm = document.getElementById("password-form");
+        const passwordInput = document.getElementById("secret-password-input");
+        const togglePassVisibility = document.getElementById("toggle-pass-visibility");
+        const passwordErrorBox = document.getElementById("password-error-box");
+
+        const introVideo = document.getElementById("intro-video");
+        const introAfter13s = document.getElementById("intro-after-13s");
+        const introTimerText = document.getElementById("intro-timer-text");
+        const btnSkipIntro = document.getElementById("btn-skip-intro");
+
+        const sadQuoteDisplay = document.getElementById("sad-quote-display");
+        const sadDots = document.getElementById("sad-dots");
+        const btnSkipSad = document.getElementById("btn-skip-sad");
+
+        const topControlWrapper = document.getElementById("top-control-wrapper");
+        const togglePanelBtn = document.getElementById("toggle-panel-btn");
+        const closePanelBtn = document.getElementById("close-panel-btn");
+        const topControlDrawer = document.getElementById("top-control-drawer");
+        const panelChevron = document.getElementById("panel-chevron");
+        const currentSongBadge = document.getElementById("current-song-badge");
+        const songGrid = document.getElementById("song-grid");
+
+        const bgMusic = document.getElementById("bg-music");
+        const btnModeDark = document.getElementById("btn-mode-dark");
+        const btnModeLight = document.getElementById("btn-mode-light");
+        const btnWeatherRain = document.getElementById("btn-weather-rain");
+        const btnWeatherClear = document.getElementById("btn-weather-clear");
+
+        let introInterval = null;
+        let sadInterval = null;
+        let currentSadIdx = 0;
+        let currentSongIndex = 0;
+        let isMusicLockedActive = false;
+
+        /* =========================================================================
+           5. LOGIKA TAHAP 1: MENU UTAMA & VALIDASI PASSWORD ("MoYu")
+           ========================================================================= */
+        btnOpenPassword.addEventListener("click", () => {
+            btnOpenPassword.classList.add("hidden");
+            passwordForm.classList.remove("hidden");
+            passwordForm.classList.add("animate-fade-in-up");
+            passwordInput.focus();
+        });
+
+        togglePassVisibility.addEventListener("click", () => {
+            const isPass = passwordInput.type === "password";
+            passwordInput.type = isPass ? "text" : "password";
+            togglePassVisibility.innerHTML = isPass
+                ? '<i class="fa-regular fa-eye-slash"></i>'
+                : '<i class="fa-regular fa-eye"></i>';
+        });
+
+        passwordForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const entered = passwordInput.value;
+
+            if (entered === "MoYu") {
+                passwordErrorBox.classList.add("hidden");
+                startFullscreenIntroSequence();
+            } else {
+                // Tampilkan pesan kesalahan dengan animasi shake
+                passwordErrorBox.classList.remove("hidden", "animate-shake");
+                void passwordErrorBox.offsetWidth; // trigger reflow animasi
+                passwordErrorBox.classList.add("animate-shake");
+                passwordInput.value = "";
+                passwordInput.focus();
+            }
+        });
+
+        /* =========================================================================
+           6. LOGIKA TAHAP 2: FULLSCREEN VIDEO INTRO & LOADING 30 DETIK
+           ========================================================================= */
+        function requestBrowserFullscreen() {
+            const docEl = document.documentElement;
+            try {
+                if (docEl.requestFullscreen) {
+                    docEl.requestFullscreen().catch(() => {});
+                } else if (docEl.webkitRequestFullscreen) {
+                    docEl.webkitRequestFullscreen();
+                } else if (docEl.msRequestFullscreen) {
+                    docEl.msRequestFullscreen();
+                }
+            } catch (err) {
+                // Abaikan jika lingkungan iframe membatasi fullscreen
+            }
+        }
+
+        function startFullscreenIntroSequence() {
+            // Masuk Fullscreen otomatis
+            requestBrowserFullscreen();
+
+            // Kosongkan layar landing dan tampilkan layar intro murni video
+            stageLanding.classList.add("hidden");
+            stageIntro.classList.remove("hidden");
+
+            // Pastikan HUD 13 detik tersembunyi di awal
+            introAfter13s.classList.add("hidden");
+
+            // Putar video lokal intro.mp4 dengan suara & loop aktif
+            introVideo.muted = false;
+            introVideo.volume = 1.0;
+            introVideo.loop = true;
+            introVideo.currentTime = 0;
+
+            const playPromise = introVideo.play();
+            if (playPromise !== undefined) {
+                playPromise.catch(() => {
+                    // Fallback jika browser memblokir autoplay bersuara
+                    introVideo.muted = false;
+                });
+            }
+
+            let elapsedSeconds = 0;
+            const totalDuration = 30;
+            const revealThreshold = 13;
+
+            introInterval = setInterval(() => {
+                elapsedSeconds++;
+                const remaining = totalDuration - elapsedSeconds;
+
+                // Tepat setelah 13 detik selesai: munculkan "memuat web" + tombol Skip
+                if (elapsedSeconds >= revealThreshold) {
+                    if (introAfter13s.classList.contains("hidden")) {
+                        introAfter13s.classList.remove("hidden");
+                    }
+                    introTimerText.textContent = `memuat web... (${Math.max(remaining, 0)} detik)`;
+                }
+
+                // Jika 30 detik penuh selesai, masuk ke tahap Kata-Kata Sad
+                if (elapsedSeconds >= totalDuration) {
+                    finishIntroAndStartSad();
+                }
+            }, 1000);
+        }
+
+        btnSkipIntro.addEventListener("click", () => {
+            finishIntroAndStartSad();
+        });
+
+        function finishIntroAndStartSad() {
+            if (introInterval) {
+                clearInterval(introInterval);
+                introInterval = null;
+            }
+            // Hentikan video intro
+            introVideo.pause();
+            introVideo.currentTime = 0;
+
+            // Sembunyikan layar intro, kembalikan background pp.jpg, masuk ke Kata-Kata Sad
+            stageIntro.classList.add("hidden");
+            startSadQuotesStage();
+        }
+
+        /* =========================================================================
+           7. LOGIKA MUSIK LOKAL NON-STOP (15 LAGU) & PANEL KONTROL ATAS
+           ========================================================================= */
+        function initSongSelector() {
+            songGrid.innerHTML = "";
+            localSongs.forEach((song, index) => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.id = `song-btn-${index}`;
+                btn.className = `song-item-btn liquid-btn py-2 px-2 rounded-xl text-[11px] font-semibold truncate cursor-pointer flex items-center justify-center gap-1 ${
+                    index === 0 ? "ring-2 ring-pink-400 bg-pink-500/20" : ""
+                }`;
+                btn.innerHTML = `<i class="fa-solid fa-volume-high text-[10px] text-pink-300"></i><span>${song.label}</span>`;
+                btn.title = `Putar ${song.file}`;
+                btn.addEventListener("click", () => playLocalSong(index));
+                songGrid.appendChild(btn);
+            });
+        }
+
+        function playLocalSong(index) {
+            currentSongIndex = index;
+            const selected = localSongs[index];
+            isMusicLockedActive = true;
+
+            bgMusic.src = selected.file;
+            bgMusic.loop = true;
+            bgMusic.volume = 1.0;
+
+            const p = bgMusic.play();
+            if (p !== undefined) {
+                p.catch(() => {});
+            }
+
+            currentSongBadge.textContent = `Memutar: ${selected.file} (${selected.label})`;
+
+            // Update highlight tombol lagu aktif
+            document.querySelectorAll(".song-item-btn").forEach((el, idx) => {
+                if (idx === index) {
+                    el.classList.add("ring-2", "ring-pink-400", "bg-pink-500/20");
+                } else {
+                    el.classList.remove("ring-2", "ring-pink-400", "bg-pink-500/20");
+                }
+            });
+        }
+
+        // Pastikan lagu tidak bisa dihentikan / di-pause setelah mulai
+        bgMusic.addEventListener("pause", () => {
+            if (isMusicLockedActive) {
+                bgMusic.play().catch(() => {});
+            }
+        });
+
+        bgMusic.addEventListener("ended", () => {
+            if (isMusicLockedActive) {
+                bgMusic.currentTime = 0;
+                bgMusic.play().catch(() => {});
+            }
+        });
+
+        // Toggle buka & tutup Panel Kontrol Atas
+        function toggleTopDrawer(forceState) {
+            const isCurrentlyHidden = topControlDrawer.classList.contains("hidden");
+            const shouldOpen = typeof forceState === "boolean" ? forceState : isCurrentlyHidden;
+
+            if (shouldOpen) {
+                topControlDrawer.classList.remove("hidden");
+                panelChevron.style.transform = "rotate(180deg)";
+            } else {
+                topControlDrawer.classList.add("hidden");
+                panelChevron.style.transform = "rotate(0deg)";
+            }
+        }
+
+        togglePanelBtn.addEventListener("click", () => toggleTopDrawer());
+        closePanelBtn.addEventListener("click", () => toggleTopDrawer(false));
+
+        /* =========================================================================
+           8. LOGIKA TAHAP 3: RANGKAIAN KATA-KATA SAD (TRANSISI LAMBAT)
+           ========================================================================= */
+        function renderSadDots() {
+            sadDots.innerHTML = "";
+            sadQuotes.forEach((_, idx) => {
+                const dot = document.createElement("span");
+                dot.className = `h-1.5 rounded-full transition-all duration-700 ${
+                    idx === currentSadIdx ? "w-7 bg-sky-400" : "w-2 bg-white/25"
+                }`;
+                sadDots.appendChild(dot);
+            });
+        }
+
+        function startSadQuotesStage() {
+            // Munculkan panel kontrol atas (musik & cuaca)
+            topControlWrapper.classList.remove("hidden");
+
+            // Mulai memutar lagu pertama (lagu.mp3) secara terus-menerus
+            playLocalSong(0);
+
+            // Tampilkan layar kata-kata sad
+            stageSad.classList.remove("hidden");
+            stageSad.classList.add("flex");
+
+            currentSadIdx = 0;
+            sadQuoteDisplay.textContent = sadQuotes[0];
+            sadQuoteDisplay.classList.remove("sad-hidden");
+            sadQuoteDisplay.classList.add("sad-visible");
+            renderSadDots();
+
+            // Pergantian kata-kata sad dibuat lambat (setiap 7 detik) dengan fade 1.6 detik
+            sadInterval = setInterval(() => {
+                currentSadIdx++;
+                if (currentSadIdx >= sadQuotes.length) {
+                    finishSadAndEnterAnswers();
+                    return;
+                }
+
+                // Fade out pelan
+                sadQuoteDisplay.classList.remove("sad-visible");
+                sadQuoteDisplay.classList.add("sad-hidden");
+
+                setTimeout(() => {
+                    sadQuoteDisplay.textContent = sadQuotes[currentSadIdx];
+                    renderSadDots();
+                    // Fade in pelan
+                    sadQuoteDisplay.classList.remove("sad-hidden");
+                    sadQuoteDisplay.classList.add("sad-visible");
+                }, 1500);
+            }, 7200);
+        }
+
+        btnSkipSad.addEventListener("click", () => {
+            finishSadAndEnterAnswers();
+        });
+
+        /* =========================================================================
+           9. LOGIKA TAHAP 4: HALAMAN UTAMA JAWABAN (ANIMASI CINEMATIC)
+           ========================================================================= */
+        function finishSadAndEnterAnswers() {
+            if (sadInterval) {
+                clearInterval(sadInterval);
+                sadInterval = null;
+            }
+
+            stageSad.classList.add("hidden");
+            stageSad.classList.remove("flex");
+
+            // Masuk ke halaman jawaban dengan animasi Cinematic elegan
+            stageAnswers.classList.remove("hidden");
+            stageAnswers.classList.add("animate-cinematic-in");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        /* =========================================================================
+           10. RENDER KARTU JAWABAN IPS (18) & INFORMATIKA (50) + PENCARIAN
+           ========================================================================= */
+        const ipsGrid = document.getElementById("ips-grid");
+        const infGrid = document.getElementById("inf-grid");
+        const searchInput = document.getElementById("search-input");
+        const sectionIps = document.getElementById("section-ips");
+        const sectionInf = document.getElementById("section-inf");
+        const emptySearchState = document.getElementById("empty-search-state");
+
+        let activeTab = "all";
+
+        function renderAnswers(filterText = "") {
+            const query = filterText.trim().toLowerCase();
+
+            // Filter IPS
+            const filteredIps = ipsData.filter(item =>
+                `no ${item.no} ${item.no}. ${item.title} ${item.answer}`.toLowerCase().includes(query)
+            );
+
+            // Filter Informatika
+            const filteredInf = infData.filter(item =>
+                `no ${item.no} ${item.no}. ${item.sub} ${item.kisi} ${item.answer}`.toLowerCase().includes(query)
+            );
+
+            // Render IPS Cards
+            ipsGrid.innerHTML = filteredIps.map(item => `
+                <article class="liquid-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+                                IPS • Nomor ${item.no}
+                            </span>
+                            <span class="text-[11px] opacity-60">Kisi-Kisi SAS</span>
+                        </div>
+                        <h3 class="text-base sm:text-lg font-bold mb-2.5 leading-snug">
+                            ${item.no}. ${item.title}
+                        </h3>
+                        <p class="text-xs sm:text-sm opacity-90 leading-relaxed">
+                            ${item.answer}
+                        </p>
+                    </div>
+                </article>
+            `).join("");
+
+            // Render Informatika Cards
+            infGrid.innerHTML = filteredInf.map(item => `
+                <article class="liquid-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                            <span class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-400/30">
+                                No. ${item.no} • ${item.sub}
+                            </span>
+                        </div>
+                        <p class="text-xs font-semibold text-sky-300 mb-2 italic">
+                            "${item.kisi}"
+                        </p>
+                        <div class="p-3.5 rounded-2xl bg-black/20 dark:bg-black/30 border border-white/10">
+                            <p class="text-xs sm:text-sm opacity-95 leading-relaxed">
+                                <strong class="text-emerald-300 font-semibold">Jawaban:</strong> ${item.answer}
+                            </p>
+                        </div>
+                    </div>
+                </article>
+            `).join("");
+
+            // Atur visibilitas berdasarkan Tab & hasil pencarian
+            const showIps = (activeTab === "all" || activeTab === "ips") && filteredIps.length > 0;
+            const showInf = (activeTab === "all" || activeTab === "inf") && filteredInf.length > 0;
+
+            sectionIps.classList.toggle("hidden", !showIps);
+            sectionInf.classList.toggle("hidden", !showInf);
+            emptySearchState.classList.toggle("hidden", showIps || showInf);
+        }
+
+        function switchSubjectTab(tab) {
+            activeTab = tab;
+            document.querySelectorAll(".subject-tab").forEach(btn => {
+                btn.classList.remove("ring-2", "ring-sky-400");
+            });
+            document.getElementById(`tab-${tab}`).classList.add("ring-2", "ring-sky-400");
+            renderAnswers(searchInput.value);
+        }
+
+        searchInput.addEventListener("input", (e) => {
+            renderAnswers(e.target.value);
+        });
+
+        /* =========================================================================
+           11. MODE GELAP / TERANG & EFEK CUACA HUJAN + PETIR (CANVAS)
+           ========================================================================= */
+        const htmlEl = document.documentElement;
+        const bodyEl = document.body;
+
+        btnModeDark.addEventListener("click", () => {
+            htmlEl.classList.add("dark");
+            htmlEl.classList.remove("light-theme");
+            btnModeDark.classList.add("ring-2", "ring-sky-400");
+            btnModeLight.classList.remove("ring-2", "ring-amber-400");
+        });
+
+        btnModeLight.addEventListener("click", () => {
+            htmlEl.classList.remove("dark");
+            htmlEl.classList.add("light-theme");
+            btnModeLight.classList.add("ring-2", "ring-amber-400");
+            btnModeDark.classList.remove("ring-2", "ring-sky-400");
+        });
+
+        // Sistem Kanvas Cuaca Hujan & Kilatan Petir
+        const weatherCanvas = document.getElementById("weather-canvas");
+        const ctx = weatherCanvas.getContext("2d");
+        let isRaining = false;
+        let raindrops = [];
+        let lightningAlpha = 0;
+        let lightningBolts = [];
+        let nextLightningTime = 0;
+
+        function resizeWeatherCanvas() {
+            weatherCanvas.width = window.innerWidth;
+            weatherCanvas.height = window.innerHeight;
+        }
+        window.addEventListener("resize", resizeWeatherCanvas);
+        resizeWeatherCanvas();
+
+        function createRaindrops() {
+            const count = Math.min(260, Math.floor(window.innerWidth / 4.5));
+            raindrops = Array.from({ length: count }, () => ({
+                x: Math.random() * weatherCanvas.width,
+                y: Math.random() * weatherCanvas.height,
+                len: 14 + Math.random() * 20,
+                speed: 13 + Math.random() * 11,
+                wind: -2.2 - Math.random() * 1.2,
+                opacity: 0.25 + Math.random() * 0.45
+            }));
+        }
+
+        function spawnLightning() {
+            lightningAlpha = 0.78;
+            const startX = Math.random() * weatherCanvas.width * 0.8 + weatherCanvas.width * 0.1;
+            let currX = startX;
+            let currY = 0;
+            const segments = [{ x: currX, y: currY }];
+
+            while (currY < weatherCanvas.height * 0.75) {
+                currX += (Math.random() - 0.5) * 65;
+                currY += 25 + Math.random() * 35;
+                segments.push({ x: currX, y: currY });
+            }
+            lightningBolts = segments;
+            nextLightningTime = performance.now() + 2600 + Math.random() * 4500;
+        }
+
+        function animateWeather(timestamp) {
+            ctx.clearRect(0, 0, weatherCanvas.width, weatherCanvas.height);
+
+            if (isRaining) {
+                // Kilatan cahaya petir memenuhi layar sesaat
+                if (lightningAlpha > 0.01) {
+                    ctx.fillStyle = `rgba(219, 234, 254, ${lightningAlpha * 0.48})`;
+                    ctx.fillRect(0, 0, weatherCanvas.width, weatherCanvas.height);
+
+                    // Gambar garis petir bercahaya
+                    if (lightningBolts.length > 1 && lightningAlpha > 0.25) {
+                        ctx.save();
+                        ctx.beginPath();
+                        ctx.moveTo(lightningBolts[0].x, lightningBolts[0].y);
+                        for (let i = 1; i < lightningBolts.length; i++) {
+                            ctx.lineTo(lightningBolts[i].x, lightningBolts[i].y);
+                        }
+                        ctx.strokeStyle = `rgba(255, 255, 255, ${lightningAlpha})`;
+                        ctx.lineWidth = 2.6;
+                        ctx.shadowColor = "#38bdf8";
+                        ctx.shadowBlur = 22;
+                        ctx.stroke();
+                        ctx.restore();
+                    }
+                    lightningAlpha *= 0.86;
+                } else if (timestamp > nextLightningTime) {
+                    spawnLightning();
+                }
+
+                // Gambar rintik hujan deras
+                ctx.lineWidth = 1.25;
+                for (let i = 0; i < raindrops.length; i++) {
+                    const d = raindrops[i];
+                    ctx.beginPath();
+                    ctx.moveTo(d.x, d.y);
+                    ctx.lineTo(d.x + d.wind, d.y + d.len);
+                    ctx.strokeStyle = `rgba(186, 230, 253, ${d.opacity})`;
+                    ctx.stroke();
+
+                    d.x += d.wind;
+                    d.y += d.speed;
+
+                    if (d.y > weatherCanvas.height) {
+                        d.y = -d.len;
+                        d.x = Math.random() * (weatherCanvas.width + 100);
+                    }
+                }
+            }
+
+            requestAnimationFrame(animateWeather);
+        }
+
+        btnWeatherRain.addEventListener("click", () => {
+            isRaining = true;
+            bodyEl.classList.remove("weather-sunny");
+            createRaindrops();
+            spawnLightning();
+            btnWeatherRain.classList.add("ring-2", "ring-sky-400");
+            btnWeatherClear.classList.remove("ring-2", "ring-amber-400");
+        });
+
+        btnWeatherClear.addEventListener("click", () => {
+            isRaining = false;
+            lightningAlpha = 0;
+            lightningBolts = [];
+            bodyEl.classList.add("weather-sunny");
+            btnWeatherClear.classList.add("ring-2", "ring-amber-400");
+            btnWeatherRain.classList.remove("ring-2", "ring-sky-400");
+        });
+
+        /* =========================================================================
+           12. INISIALISASI SAAT HALAMAN DIMUAT
+           ========================================================================= */
+        window.onload = function () {
+            initSongSelector();
+            renderAnswers();
+            bodyEl.classList.add("weather-sunny");
+            requestAnimationFrame(animateWeather);
+        };
+    </script>
+</body>
+</html>
